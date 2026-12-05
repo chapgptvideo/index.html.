@@ -253,3 +253,324 @@ function copyReferenceDraft(){const el=document.getElementById('refVideoDraft');
 function downloadReferenceDraft(){const blob=new Blob([document.getElementById('refVideoDraft').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kit-de-publicacion-crealisto.txt';a.click();URL.revokeObjectURL(a.href);}
 
 </script></body></html>
+<!-- INICIO ESTUDIO DE CREACIÓN CREALISTO -->
+<section id="creaStudio" class="cl-studio">
+  <style>
+    .cl-studio {
+      margin: 28px auto;
+      padding: 22px;
+      max-width: 1100px;
+      border: 1px solid #5364ff55;
+      border-radius: 22px;
+      background: linear-gradient(145deg,#11152b,#17102a);
+      color: #f5f6ff;
+      font-family: inherit;
+    }
+    .cl-studio h2 {
+      font-size: clamp(24px,4vw,36px);
+      margin: 0 0 8px;
+    }
+    .cl-studio p {
+      color: #c4c8e8;
+      line-height: 1.55;
+    }
+    .cl-studio .cl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 13px;
+      margin: 16px 0;
+    }
+    .cl-studio label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: #dfe2ff;
+    }
+    .cl-studio input,
+    .cl-studio select,
+    .cl-studio textarea {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid #6570a9;
+      background: #0d1020;
+      color: white;
+      font: inherit;
+    }
+    .cl-studio textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .cl-studio button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 17px;
+      background: #7774ff;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 5px 7px 5px 0;
+    }
+    .cl-studio button.secondary {
+      background: #303858;
+    }
+    .cl-studio #clOutput {
+      white-space: pre-wrap;
+      background: #090d19;
+      border: 1px solid #454d7a;
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 150px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .cl-studio .cl-note {
+      font-size: 12px;
+      color: #aeb5da;
+    }
+    .cl-studio .cl-preview {
+      max-width: 100%;
+      max-height: 230px;
+      display: block;
+      margin-top: 10px;
+      border-radius: 12px;
+    }
+  </style>
+
+  <h2>🎬 Estudio de creación de videos</h2>
+
+  <p>
+    Convierte una idea o referencia en un proyecto audiovisual
+    organizado por escenas, con movimiento, voz, música y publicación.
+  </p>
+
+  <div class="cl-grid">
+    <label>¿Qué quieres crear?
+      <select id="clMode">
+        <option>Texto a video</option>
+        <option>Foto a video</option>
+        <option>Video de referencia</option>
+        <option>Idea desde un enlace</option>
+      </select>
+    </label>
+
+    <label>Duración
+      <select id="clDuration">
+        <option>15 segundos</option>
+        <option selected>30 segundos</option>
+        <option>45 segundos</option>
+        <option>60 segundos</option>
+      </select>
+    </label>
+
+    <label>Número de escenas
+      <select id="clScenes">
+        <option>3</option>
+        <option selected>4</option>
+        <option>5</option>
+        <option>6</option>
+      </select>
+    </label>
+
+    <label>Plataforma
+      <select id="clPlatform">
+        <option>YouTube Shorts</option>
+        <option>TikTok</option>
+        <option>Instagram Reels</option>
+        <option>Varias plataformas</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="cl-grid">
+    <label>Idea o descripción
+      <textarea id="clIdea"
+        placeholder="Describe qué sucede en el video, quién aparece y qué quieres transmitir..."></textarea>
+    </label>
+
+    <label>Estilo visual
+      <textarea id="clStyle"
+        placeholder="Ej.: animación 3D, cinematográfico, comedia, colores vivos..."></textarea>
+    </label>
+  </div>
+
+  <div class="cl-grid">
+    <label>Voz y diálogo
+      <select id="clVoice">
+        <option>Español latino, voz natural</option>
+        <option>Español latino, voz energética</option>
+        <option>Español latino, voz misteriosa</option>
+        <option>Sin diálogo, solo música y efectos</option>
+      </select>
+    </label>
+
+    <label>Archivo de referencia
+      <input id="clFile" type="file" accept="image/*,video/*">
+      <img id="clImagePreview" class="cl-preview" hidden>
+      <video id="clVideoPreview" class="cl-preview" controls hidden></video>
+    </label>
+  </div>
+
+  <label>Detalles adicionales
+    <textarea id="clExtra"
+      placeholder="Personajes que deben mantenerse iguales, movimientos, ambiente, restricciones..."></textarea>
+  </label>
+
+  <button id="clGenerate">Crear proyecto por escenas</button>
+  <button class="secondary" id="clCopy">Copiar proyecto</button>
+  <button class="secondary" id="clDownload">Descargar proyecto .txt</button>
+
+  <p class="cl-note">
+    Esta versión organiza guiones y prompts y permite previsualizar
+    referencias localmente. Todavía no renderiza MP4 ni analiza
+    automáticamente enlaces. Para eso necesitamos conectar un
+    servicio de inteligencia artificial y un backend.
+  </p>
+
+  <h3>Tu proyecto</h3>
+  <div id="clOutput" aria-live="polite">
+    Aquí aparecerá tu proyecto audiovisual, organizado escena por escena.
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let output = '';
+
+  const file = $('clFile');
+
+  file.addEventListener('change', () => {
+    const f = file.files && file.files[0];
+
+    $('clImagePreview').hidden = true;
+    $('clVideoPreview').hidden = true;
+
+    if (!f) return;
+
+    const url = URL.createObjectURL(f);
+
+    if (f.type.startsWith('image/')) {
+      $('clImagePreview').src = url;
+      $('clImagePreview').hidden = false;
+    } else if (f.type.startsWith('video/')) {
+      $('clVideoPreview').src = url;
+      $('clVideoPreview').hidden = false;
+    }
+  });
+
+  $('clGenerate').addEventListener('click', () => {
+    const idea = $('clIdea').value.trim();
+
+    if (!idea) {
+      $('clIdea').focus();
+      $('clOutput').textContent =
+        'Escribe primero la idea del video para crear el proyecto.';
+      return;
+    }
+
+    const n = Number($('clScenes').value);
+    const duration = $('clDuration').value;
+    const platform = $('clPlatform').value;
+    const mode = $('clMode').value;
+    const style = $('clStyle').value ||
+      'Estilo cinematográfico atractivo y coherente';
+    const voice = $('clVoice').value;
+    const extra = $('clExtra').value;
+
+    let project =
+      'PROYECTO CREALISTO\n' +
+      'Modo: ' + mode + '\n' +
+      'Duración: ' + duration + '\n' +
+      'Formato: vertical 9:16\n' +
+      'Destino: ' + platform + '\n' +
+      'Idea: ' + idea + '\n' +
+      'Estilo: ' + style + '\n' +
+      'Voz: ' + voice + '\n' +
+      'Detalles: ' + extra + '\n\n';
+
+    for (let i = 1; i <= n; i++) {
+      project +=
+        'ESCENA ' + i + '\n' +
+
+        'PROMPT DE IMAGEN:\n' +
+        'Ilustra la escena ' + i + ' de esta historia: ' +
+        idea + '. Mantén continuidad de personajes, vestuario, ' +
+        'colores y entorno. Estilo: ' + style +
+        '. Composición vertical 9:16, imagen detallada y cinematográfica.\n\n' +
+
+        'PROMPT DE VIDEO Y MOVIMIENTO:\n' +
+        'Anima esta escena con movimiento natural y fluido. ' +
+        'Incluye desplazamiento de cámara suave, acciones claras ' +
+        'del personaje, gestos y movimiento ambiental; evita poses ' +
+        'estáticas. Mantén identidad y continuidad visual.\n\n' +
+
+        'VOZ Y DIÁLOGO:\n' +
+        voice + '. Escribe una intervención breve y natural ' +
+        'que haga avanzar la historia en esta escena; sincroniza ' +
+        'labios si hay personaje hablando.\n\n' +
+
+        'SUBTÍTULOS:\n' +
+        'Subtítulos en español, sincronizados y legibles.\n\n' +
+
+        'MÚSICA Y EFECTOS:\n' +
+        'Música acorde al tono, efectos puntuales sincronizados ' +
+        'con las acciones y ambiente sonoro coherente.\n\n' +
+
+        'EDICIÓN:\n' +
+        'Transición dinámica y continuidad con la escena siguiente.\n\n';
+    }
+
+    project +=
+      'CIERRE Y PUBLICACIÓN\n' +
+      'Crea un final satisfactorio y, si encaja, una transición ' +
+      'que conecte con el inicio para favorecer la repetición.\n' +
+      'Título: ' + idea.slice(0, 75) + '\n' +
+      'Descripción: Video creado con CreaListo.\n' +
+      'Hashtags: #CreaListo #Shorts #Videos #CreacionDeContenido';
+
+    output = project;
+    $('clOutput').textContent = project;
+  });
+
+  $('clCopy').addEventListener('click', async () => {
+    if (!output) {
+      $('clOutput').textContent = 'Primero crea un proyecto.';
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(output);
+      $('clCopy').textContent = '¡Copiado!';
+      setTimeout(() => {
+        $('clCopy').textContent = 'Copiar proyecto';
+      }, 1800);
+    } catch (e) {
+      $('clOutput').textContent = output +
+        '\n\nNo se pudo copiar automáticamente. Selecciona el texto y cópialo.';
+    }
+  });
+
+  $('clDownload').addEventListener('click', () => {
+    if (!output) {
+      $('clOutput').textContent = 'Primero crea un proyecto.';
+      return;
+    }
+
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(
+      new Blob([output], { type: 'text/plain;charset=utf-8' })
+    );
+
+    a.href = url;
+    a.download = 'proyecto-crealisto.txt';
+    a.click();
+
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
+<!-- actualizado DE CREACIÓN CREALISTO -->
+
