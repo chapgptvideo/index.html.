@@ -3,582 +3,466 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080522">
-<title>CreaListo - Estudio de Creación con IA</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08051d">
+<title>CreaListo - Tu estudio de creación con IA</title>
 <style>
 :root{
---bg:#07051d;
---panel:#11152f;
---purple:#a000ff;
---blue:#00aaff;
---border:#5144a2;
---text:#fff;
---muted:#d1d5f0;
+ --bg:#08051d;--panel:#10132e;--panel2:#171b3b;
+ --purple:#a000ff;--blue:#00aaff;--cyan:#13d9ff;
+ --white:#fff;--muted:#c4c8e8;
 }
 *{box-sizing:border-box}
 body{
-margin:0;color:var(--text);
-font-family:Arial,Helvetica,sans-serif;
-background:
-radial-gradient(ellipse at 50% 0%,#30105e 0%,transparent 48%),
-radial-gradient(ellipse at 5% 75%,#101e65 0%,transparent 35%),
-#07051d;
-min-height:100vh;
+ margin:0;background:
+ radial-gradient(ellipse at 50% 0%,#24104d 0%,transparent 48%),
+ radial-gradient(ellipse at 90% 65%,#071c51 0%,transparent 45%),
+ #08051d;color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;min-height:100vh;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{min-height:100vh}
-.sidebar{
-position:fixed;left:0;top:0;bottom:0;width:188px;
-z-index:20;padding:17px 10px;
-background:linear-gradient(180deg,#090824,#080e2b 75%,#101044);
-border-right:1px solid #5144a2;
-display:flex;flex-direction:column;gap:12px;
+.app{min-height:100vh;display:flex;flex-direction:column}
+.header{
+ display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;
+ gap:15px;padding:20px 3.2%;border-bottom:1px solid #473080;
+ background:linear-gradient(90deg,#17082eaa,#080c27dd,#10072caa);
 }
-.logo{font-size:29px;font-weight:900;white-space:nowrap}
-.logo span{color:#00d9ff}
-.logo-icon{
-display:inline-grid;place-items:center;
-width:40px;height:40px;margin-right:5px;
-border-radius:12px;
-background:linear-gradient(135deg,#ed31ed,#00d9ff);
-color:white;
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:65px;height:65px;display:grid;place-items:center;
+ font-size:48px;font-weight:bold;
+ color:#fff;text-shadow:0 0 15px #00d9ff,0 0 25px #b000ff;
 }
-.logo-sub{font-size:12px;margin-left:48px;margin-top:-4px}
-.nav{
-border:1px solid transparent;border-radius:17px;
-background:transparent;color:white;text-align:left;
-padding:14px 12px;font-size:15px;
-display:flex;align-items:center;gap:12px;
-min-height:52px;
-}
-.nav .ico{font-size:22px;width:28px;text-align:center}
-.nav.active,.nav:hover{
-background:linear-gradient(100deg,#6723ed,#173df5);
-border-color:#a58cff;
-box-shadow:0 0 22px #772bff99;
-}
-main{margin-left:188px;padding:16px 19px 15px;min-height:100vh}
-.top{
-min-height:106px;
-display:grid;
-grid-template-columns:260px minmax(250px,1fr) 240px;
-align-items:center;gap:12px;margin-bottom:13px;
-}
-.brand{padding-left:5px}
-.brand .logo{font-size:31px}
-.brand .logo-sub{font-size:13px}
+.brand-name{font-size:36px;font-weight:900;letter-spacing:-1px}
+.brand-sub{font-size:15px;color:#e0dcff;margin-top:3px}
 .headline{text-align:center}
 .headline h1{
-font-size:clamp(22px,2.8vw,36px);
-font-style:italic;margin:0 0 9px;
-background:linear-gradient(90deg,#fff,#9bcaff,#00e1ff);
-color:transparent;background-clip:text;
+ font-size:clamp(19px,2.7vw,36px);font-style:italic;margin:0 0 9px;
+ background:linear-gradient(90deg,#fff,#8acbff,#00d9ff);
+ color:transparent;background-clip:text;
 }
-.headline p{font-size:clamp(12px,1.5vw,19px);font-style:italic;margin:0}
+.headline p{margin:0;font-size:clamp(12px,1.5vw,20px);font-style:italic}
 .credit{
-justify-self:end;padding:13px 17px;
-border:1px solid #6577c4;border-radius:20px;
-background:#080c27;box-shadow:0 0 17px #172d7b;
-font-size:13px;display:flex;align-items:center;gap:12px;
+ justify-self:end;display:flex;align-items:center;gap:12px;
+ border:1px solid #5274d9;border-radius:20px;padding:12px 16px;
+ background:#080d24;box-shadow:0 0 15px #1659aa55;
 }
-.crown{font-size:35px;color:#ffdc39}
-.credit b{display:block;color:#ffdc39;margin-top:4px}
-.page{display:none}
+.crown{font-size:35px}
+.credit small{display:block;color:#ddd}
+.credit strong{color:#ffda34;font-size:14px}
+.workspace{display:flex;flex:1;min-height:0}
+.sidebar{
+ width:188px;flex-shrink:0;padding:22px 12px;
+ border-right:1px solid #3b2a70;background:#080a22d9;
+}
+.nav button{
+ width:100%;display:flex;align-items:center;gap:13px;
+ text-align:left;padding:15px 12px;margin:5px 0;
+ color:#e5e8ff;background:transparent;border:1px solid transparent;
+ border-radius:16px;font-size:16px;line-height:1.3;
+}
+.nav button:hover,.nav button.active{
+ background:linear-gradient(100deg,#2413d8,#8c00e9);
+ border-color:#9b7aff;box-shadow:0 0 18px #8000ff99;
+}
+.nav-icon{font-size:23px;width:28px;text-align:center}
+.main{flex:1;min-width:0;padding:18px 20px 20px}
+.page{display:none;animation:fade .25s ease}
 .page.active{display:block}
-.home-frame{
-border:1px solid #5142a3;border-radius:28px;
-padding:18px 19px;background:linear-gradient(135deg,#080b24dd,#10143add);
-box-shadow:0 0 20px #151d64;
-}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
 .cards{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
 }
-.template-card{
-overflow:hidden;border:1px solid #6554bc;
-border-radius:23px;
-background:linear-gradient(145deg,#252747,#10162f);
-box-shadow:0 5px 17px #0008,0 0 10px #8b4bff33;
+.template{
+ border:1px solid #8864dc;border-radius:22px;overflow:hidden;
+ background:linear-gradient(145deg,#1c2146,#10132c);
+ box-shadow:0 0 13px #6817d955,0 9px 25px #0008;
 }
-.preview{
-height:clamp(150px,17vw,235px);
-position:relative;overflow:hidden;background:#141a40;
+.photo{
+ height:clamp(150px,16vw,235px);position:relative;overflow:hidden;
+ background:#171d42;
 }
-.preview img{width:100%;height:100%;object-fit:cover;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .play{
-position:absolute;left:50%;top:50%;
-transform:translate(-50%,-50%);
-width:65px;height:65px;border-radius:50%;
-background:#08091cba;border:2px solid #b8b5ff;
-display:grid;place-items:center;font-size:29px;
-padding-left:5px;box-shadow:0 0 20px #7a70ff;
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:66px;height:66px;border-radius:50%;border:2px solid #ffffffbb;
+ background:#070a20b9;color:white;font-size:30px;
+ display:grid;place-items:center;padding-left:5px;
+ box-shadow:0 0 18px #00aaff88;
 }
 .duration{
-position:absolute;right:10px;bottom:9px;
-background:#08091de8;padding:6px 10px;
-border-radius:10px;font-size:14px;font-weight:bold;
+ position:absolute;right:12px;bottom:10px;padding:6px 11px;
+ border-radius:14px;background:#050817dd;font-weight:bold;
 }
-.card-info{padding:11px 14px 13px}
-.card-title{font-size:21px;font-weight:bold;margin:0 0 6px}
-.card-desc{font-size:14px;color:#e1e1f4;margin:0 0 11px}
+.template-info{padding:12px 15px 14px}
+.template-title{font-size:22px;font-weight:bold;margin-bottom:5px}
+.template-desc{font-size:15px;color:#d1d4ed;min-height:23px}
 .use{
-display:block;width:78%;margin:auto;
-border:1px solid #a38cff;border-radius:16px;
-padding:11px 8px;color:white;font-weight:bold;
-font-size:15px;
-background:linear-gradient(100deg,#b400f0,#007fe9);
-box-shadow:0 0 13px #5c43ff66;
+ display:block;width:75%;margin:12px auto 0;padding:11px 9px;
+ border:0;border-radius:15px;color:white;font-weight:bold;font-size:16px;
+ background:linear-gradient(100deg,#ae00ed,#008ff2);
+ box-shadow:0 0 15px #6700e877;
 }
-.use:hover{filter:brightness(1.2)}
+.use:hover{filter:brightness(1.2);transform:translateY(-1px)}
 .bottom{
-display:flex;align-items:center;gap:25px;
-margin-top:17px;
+ display:flex;align-items:center;justify-content:space-around;gap:10px;
+ margin:17px 0 0;padding:16px 12px;border:1px solid #6338c9;
+ border-radius:35px;background:linear-gradient(100deg,#11184c,#071b4c);
+ box-shadow:0 0 17px #6300e955;
 }
-.benefits{
-flex:1;display:flex;align-items:center;
-justify-content:space-around;gap:12px;
-padding:19px 12px;border:1px solid #5144a2;
-border-radius:28px;background:#10153b;
-box-shadow:0 0 17px #2525a255;
-}
-.benefit{display:flex;align-items:center;gap:9px;font-size:14px;white-space:nowrap}
-.benefit span{font-size:27px}
+.benefit{font-size:15px;white-space:nowrap}
+.benefit b{font-size:22px;margin-right:7px}
 .store{
-min-width:260px;padding:13px 18px;
-border:2px solid #fff0a3;border-radius:23px;
-background:linear-gradient(110deg,#ff963e,#ffed70);
-color:#24142b;text-align:center;
-box-shadow:0 0 20px #ffb33c88;
+ border:1px solid #ffdc56;border-radius:25px;padding:12px 19px;
+ color:#151126;background:linear-gradient(110deg,#ff9a39,#ffe96b);
+ font-weight:bold;box-shadow:0 0 18px #ffcf5488;text-align:center;
 }
-.store .playstore{font-size:28px}
-.store b{font-size:19px;display:block}
-.store small{font-size:13px}
-.section-heading{text-align:center;margin:12px 0 22px}
-.section-heading h2{font-size:30px;margin:0 0 8px}
-.section-heading p{color:var(--muted);margin:0}
+.store span{font-size:25px;vertical-align:middle;margin-right:7px}
+.section-title{font-size:34px;margin:12px 0}
+.section-intro{color:var(--muted);line-height:1.6}
 .panel{
-background:linear-gradient(145deg,#151d40,#0c1230);
-border:1px solid #5144a2;border-radius:20px;
-padding:22px;margin:15px 0;
+ border:1px solid #6346b5;border-radius:20px;padding:22px;
+ background:linear-gradient(145deg,#171b3c,#0d1029);
+ box-shadow:0 0 16px #5c1caa33;margin:20px 0;
 }
-.panel h3{margin-top:0}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field input,.field select,.field textarea,.search{
-background:#080e29;color:white;border:1px solid #5869a7;
-padding:13px;border-radius:11px;width:100%;
+.field{
+ display:block;width:100%;margin:8px 0 17px;padding:13px;
+ color:white;background:#080e27;border:1px solid #4a4d87;
+ border-radius:12px;outline:none;
 }
-.field textarea{min-height:120px;resize:vertical}
-.primary,.secondary,.danger{
-border:0;border-radius:11px;padding:12px 17px;
-color:white;font-weight:bold;
+textarea.field{min-height:110px;resize:vertical}
+label{font-weight:bold}
+.action{
+ border:0;border-radius:13px;padding:13px 20px;
+ color:white;font-weight:bold;background:linear-gradient(100deg,#a000ed,#008ff2);
 }
-.primary{background:linear-gradient(100deg,#a400ee,#087fea)}
-.secondary{background:#283969;border:1px solid #6176b5}
-.danger{background:#a52b50}
-.action-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.project{
-border:1px solid #485b9d;border-radius:15px;
-padding:16px;margin:12px 0;background:#141d3c;
+.action.secondary{background:#22294c;border:1px solid #555d99}
+.action.danger{background:#6b2444}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.preview{
+ display:block;max-width:100%;max-height:350px;margin:12px auto;
+ border-radius:15px;border:1px solid #6668;
 }
-.project p{color:#d4d9ef;white-space:pre-wrap}
-.project small{color:#aeb9dc}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
-.help-item{padding:15px 0;border-bottom:1px solid #394979}
-.help-item:last-child{border:0}
-.help-item p{color:var(--muted);line-height:1.5}
-.toast{
-display:none;position:fixed;bottom:20px;left:50%;
-transform:translateX(-50%);background:#253b79;
-padding:13px 20px;border-radius:12px;z-index:50;
-box-shadow:0 0 15px #0008;
-}
+.result{white-space:pre-wrap;line-height:1.7;color:#e6eaff}
+.project{padding:15px 0;border-bottom:1px solid #34365e}
+.project h3{margin:0 0 7px}
+.hidden{display:none!important}
+footer{color:#aeb5dc;text-align:center;padding:18px;font-size:12px}
 @media(max-width:1000px){
-.top{grid-template-columns:190px 1fr 190px}
-.bottom{flex-wrap:wrap}
-.benefits{min-width:100%}
-.store{margin:auto}
+ .header{grid-template-columns:1fr 1.5fr}
+ .credit{display:none}
+ .sidebar{width:165px}
+ .cards{gap:13px}
+ .template-title{font-size:18px}
+ .template-desc{font-size:13px}
+ .use{width:90%;font-size:14px}
+ .benefit{font-size:12px}
 }
-@media(max-width:700px){
-.sidebar{
-position:fixed;top:0;bottom:auto;left:0;right:0;
-width:100%;height:auto;padding:7px;
-flex-direction:row;overflow-x:auto;gap:4px;
-}
-.sidebar .brand-menu{display:none}
-.nav{font-size:11px;white-space:nowrap;padding:10px 9px;min-height:42px;gap:5px}
-.nav .ico{font-size:16px;width:auto}
-main{margin:0;padding:67px 9px 15px}
-.top{grid-template-columns:1fr auto;min-height:100px}
-.brand .logo{font-size:23px}
-.brand .logo-icon{width:30px;height:30px}
-.brand .logo-sub{font-size:10px;margin-left:35px}
-.headline{grid-column:1/-1;grid-row:2}
-.headline h1{font-size:21px}
-.headline p{font-size:12px}
-.credit{font-size:10px;padding:8px}
-.crown{font-size:24px}
-.home-frame{padding:9px;border-radius:18px}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.preview{height:140px}
-.play{width:46px;height:46px;font-size:21px}
-.card-info{padding:9px}
-.card-title{font-size:15px}
-.card-desc{font-size:11px;min-height:28px}
-.use{width:95%;font-size:11px;padding:10px 3px}
-.duration{font-size:11px;padding:4px 7px}
-.benefits{flex-wrap:wrap;justify-content:flex-start;padding:13px}
-.benefit{font-size:11px;width:46%}
-.benefit span{font-size:21px}
-.store{min-width:220px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-}
-@media(max-width:390px){
-.cards{grid-template-columns:1fr}
-.preview{height:205px}
-.card-title{font-size:19px}
-.card-desc{font-size:13px}
-.use{font-size:14px}
+@media(max-width:680px){
+ .header{grid-template-columns:1fr;padding:12px;text-align:center}
+ .brand{justify-content:center}
+ .brand-name{font-size:29px}
+ .logo{font-size:39px;width:45px;height:45px}
+ .headline{grid-row:2}
+ .workspace{display:block}
+ .sidebar{width:100%;padding:8px;border-right:0;border-bottom:1px solid #473080}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav button{width:auto;min-width:max-content;margin:0;padding:10px;font-size:13px}
+ .nav-icon{font-size:18px;width:auto}
+ .main{padding:13px}
+ .cards{grid-template-columns:1fr;gap:17px}
+ .photo{height:220px}
+ .template-title{font-size:21px}
+ .template-desc{font-size:14px}
+ .bottom{flex-wrap:wrap;border-radius:20px}
+ .benefit{width:45%;text-align:center}
+ .store{width:100%}
+ .two{grid-template-columns:1fr}
+ .section-title{font-size:28px}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<aside class="sidebar">
-<div class="brand-menu">
-<div class="logo">▶ Crea<span>Listo</span></div>
-<div style="font-size:11px;margin:3px 0 18px 5px">Tu Estudio de Creación con IA</div>
-</div>
-<button class="nav active" data-page="home"><span class="ico">⌂</span>Inicio</button>
-<button class="nav" data-page="studio"><span class="ico">✿</span>Estudio de Creación</button>
-<button class="nav" data-page="projects"><span class="ico">📁</span>Mis Proyectos</button>
-<button class="nav" data-page="templates"><span class="ico">▣</span>Plantillas</button>
-<button class="nav" data-page="settings"><span class="ico">⚙</span>Configuración</button>
-<button class="nav" data-page="help"><span class="ico">❔</span>Ayuda</button>
-</aside>
-
-<main>
-<header class="top">
-<div class="brand">
-<div class="logo"><span class="logo-icon">▶</span>CreaListo</div>
-<div class="logo-sub">Tu Estudio de Creación con IA</div>
-</div>
-<div class="headline">
-<h1>Convierte tus ideas en videos increíbles</h1>
-<p>Elige una plantilla, sube tu foto y deja que la IA haga la magia</p>
-</div>
-<div class="credit">
-<span class="crown">👑</span>
-<div>Creado por:<b>Jhondeivi Vallejo</b></div>
-</div>
+<header class="header">
+ <div class="brand">
+  <div class="logo">▶</div>
+  <div><div class="brand-name">CreaListo</div>
+  <div class="brand-sub">Tu Estudio de Creación con IA</div></div>
+ </div>
+ <div class="headline">
+  <h1>Convierte tus ideas en videos increíbles</h1>
+  <p>Elige una plantilla, sube tu foto y deja que la IA haga la magia</p>
+ </div>
+ <div class="credit">
+  <div class="crown">👑</div>
+  <div><small>Creado por:</small><strong>Jhondeivi Vallejo</strong></div>
+ </div>
 </header>
 
-<!-- INICIO -->
-<section class="page active" id="home">
-<div class="home-frame">
-<div class="cards" id="homeCards"></div>
-</div>
-<div class="bottom">
-<div class="benefits">
-<div class="benefit"><span>⚡</span>Rápido y Fácil</div>
-<div class="benefit"><span>⭐</span>Resultados Profesionales</div>
-<div class="benefit"><span>☁️</span>100% en la Nube</div>
-<div class="benefit"><span>🚀</span>Listo para Android</div>
-</div>
-<div class="store">
-<span class="playstore">▶</span>
-<small>Próximamente en</small>
-<b>Google Play</b>
-</div>
-</div>
+<div class="workspace">
+<aside class="sidebar">
+ <nav class="nav">
+  <button class="active" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</button>
+  <button data-page="estudio"><span class="nav-icon">⚙</span>Estudio<br>de Creación</button>
+  <button data-page="proyectos"><span class="nav-icon">📁</span>Mis Proyectos</button>
+  <button data-page="plantillas"><span class="nav-icon">▣</span>Plantillas</button>
+  <button data-page="configuracion"><span class="nav-icon">⚙</span>Configuración</button>
+  <button data-page="ayuda"><span class="nav-icon">❔</span>Ayuda</button>
+ </nav>
+</aside>
+
+<main class="main">
+<section class="page active" id="inicio">
+ <div class="cards">
+  <article class="template">
+   <div class="photo">
+    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1000" alt="Escena cinematográfica de ciencia ficción">
+    <button class="play" onclick="choose('Cinemática')">▶</button><span class="duration">0:05</span>
+   </div>
+   <div class="template-info"><div class="template-title">🎬 Cinemática</div><div class="template-desc">Acción, drama y efectos de película</div><button class="use" onclick="choose('Cinemática')">Usar esta plantilla →</button></div>
+  </article>
+  <article class="template">
+   <div class="photo">
+    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1000" alt="Perfume de lujo">
+    <button class="play" onclick="choose('Productos')">▶</button><span class="duration">0:05</span>
+   </div>
+   <div class="template-info"><div class="template-title">💎 Productos</div><div class="template-desc">Anuncios y presentaciones premium</div><button class="use" onclick="choose('Productos')">Usar esta plantilla →</button></div>
+  </article>
+  <article class="template">
+   <div class="photo">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000" alt="Retrato de mujer">
+    <button class="play" onclick="choose('Retratos')">▶</button><span class="duration">0:05</span>
+   </div>
+   <div class="template-info"><div class="template-title">📷 Retratos</div><div class="template-desc">Belleza y emociones reales</div><button class="use" onclick="choose('Retratos')">Usar esta plantilla →</button></div>
+  </article>
+  <article class="template">
+   <div class="photo">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000" alt="Playa tropical">
+    <button class="play" onclick="choose('Viajes')">▶</button><span class="duration">0:05</span>
+   </div>
+   <div class="template-info"><div class="template-title">✈️ Viajes</div><div class="template-desc">Paisajes y aventuras</div><button class="use" onclick="choose('Viajes')">Usar esta plantilla →</button></div>
+  </article>
+  <article class="template">
+   <div class="photo">
+    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000" alt="Castillo fantástico">
+    <button class="play" onclick="choose('Fantasía 3D')">▶</button><span class="duration">0:05</span>
+   </div>
+   <div class="template-info"><div class="template-title">🪄 Fantasía 3D</div><div class="template-desc">Mundos mágicos y épicos</div><button class="use" onclick="choose('Fantasía 3D')">Usar esta plantilla →</button></div>
+  </article>
+  <article class="template">
+   <div class="photo">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000" alt="Hamburguesa gourmet">
+    <button class="play" onclick="choose('Comida')">▶</button><span class="duration">0:05</span>
+   </div>
+   <div class="template-info"><div class="template-title">🍴 Comida</div><div class="template-desc">Gastronomía en movimiento</div><button class="use" onclick="choose('Comida')">Usar esta plantilla →</button></div>
+  </article>
+ </div>
+
+ <div class="bottom">
+  <div class="benefit"><b>⚡</b>Rápido y Fácil</div>
+  <div class="benefit"><b>⭐</b>Resultados Profesionales</div>
+  <div class="benefit"><b>☁️</b>100% en la Nube</div>
+  <div class="benefit"><b>🚀</b>Listo para Android</div>
+  <div class="store"><span>▶</span>Próximamente en<br><strong>Google Play</strong></div>
+ </div>
 </section>
 
-<!-- ESTUDIO -->
-<section class="page" id="studio">
-<div class="section-heading">
-<h2>✦ Estudio de Creación</h2>
-<p>Prepara y organiza tus ideas para crear contenido.</p>
-</div>
-<div class="panel">
-<div class="form-grid">
-<label class="field">Nombre del proyecto
-<input id="projectName" placeholder="Mi nuevo video">
-</label>
-<label class="field">Tipo de creación
-<select id="projectType">
-<option>Texto a video</option>
-<option>Imagen a video</option>
-<option>Video promocional</option>
-<option>Video cinematográfico</option>
-<option>Contenido para redes sociales</option>
-</select>
-</label>
-<label class="field full">Describe tu idea
-<textarea id="projectIdea" placeholder="Describe la escena, el movimiento, el estilo y lo que quieres conseguir..."></textarea>
-</label>
-<label class="field full">Imagen de referencia (opcional)
-<input id="projectImage" type="file" accept="image/*">
-</label>
-</div>
-<div class="action-row">
-<button class="primary" id="saveProject">Guardar proyecto</button>
-<button class="secondary" id="clearStudio">Limpiar</button>
-</div>
-<p style="color:#bdc8e8;font-size:13px;margin-top:18px">
-El estudio permite preparar y guardar proyectos. Para generar videos MP4 con IA será necesario conectar un proveedor de generación.
-</p>
-</div>
+<section class="page" id="estudio">
+ <h2 class="section-title">Estudio de Creación</h2>
+ <p class="section-intro">Selecciona una plantilla, sube tu fotografía y prepara tu proyecto.</p>
+ <div class="panel">
+  <label for="selectedTemplate">Plantilla seleccionada</label>
+  <select class="field" id="selectedTemplate">
+   <option>Cinemática</option><option>Productos</option><option>Retratos</option>
+   <option>Viajes</option><option>Fantasía 3D</option><option>Comida</option>
+  </select>
+  <label for="photoInput">Sube tu fotografía</label>
+  <input class="field" type="file" id="photoInput" accept="image/*">
+  <img id="photoPreview" class="preview hidden" alt="Vista previa de tu fotografía">
+  <label for="projectName">Nombre del proyecto</label>
+  <input class="field" id="projectName" placeholder="Mi nuevo video">
+  <label for="instructions">¿Cómo quieres que se vea el video?</label>
+  <textarea class="field" id="instructions" placeholder="Describe el movimiento, ambiente, estilo, efectos y resultado que deseas..."></textarea>
+  <button class="action" onclick="saveProject()">Guardar proyecto</button>
+  <p class="section-intro">La carga y vista previa de imágenes funcionan en esta versión. La generación de video MP4 con IA requiere conectar un servicio generador y su servidor; todavía no está activada.</p>
+ </div>
 </section>
 
-<!-- MIS PROYECTOS -->
-<section class="page" id="projects">
-<div class="section-heading">
-<h2>📁 Mis Proyectos</h2>
-<p>Busca, abre y administra tus ideas guardadas.</p>
-</div>
-<div class="panel">
-<input class="search" id="projectSearch" placeholder="Buscar un proyecto...">
-<div id="projectList"></div>
-</div>
+<section class="page" id="proyectos">
+ <h2 class="section-title">Mis Proyectos</h2>
+ <p class="section-intro">Tus proyectos guardados en este dispositivo.</p>
+ <div class="panel" id="projectList"></div>
 </section>
 
-<!-- PLANTILLAS -->
-<section class="page" id="templates">
-<div class="section-heading">
-<h2>▣ Galería de Plantillas</h2>
-<p>Explora categorías y encuentra el estilo que necesitas.</p>
-</div>
-<div class="panel">
-<div class="filters" id="filters"></div>
-<div class="cards" id="templateCards"></div>
-</div>
+<section class="page" id="plantillas">
+ <h2 class="section-title">Biblioteca de Plantillas</h2>
+ <p class="section-intro">Escoge un estilo para comenzar.</p>
+ <div class="cards" id="templateList"></div>
 </section>
 
-<!-- CONFIGURACIÓN -->
-<section class="page" id="settings">
-<div class="section-heading">
-<h2>⚙ Configuración</h2>
-<p>Personaliza tus preferencias de CreaListo.</p>
-</div>
-<div class="panel">
-<div class="form-grid">
-<label class="field">Idioma
-<select id="language">
-<option value="es">Español</option>
-<option value="en">English</option>
-<option value="zh">中文</option>
-</select>
-</label>
-<label class="field">Apariencia
-<select id="appearance">
-<option value="dark">Oscura futurista</option>
-<option value="deep">Oscura profunda</option>
-</select>
-</label>
-</div>
-<div class="action-row">
-<button class="primary" id="saveSettings">Guardar configuración</button>
-</div>
-<p style="color:#bdc8e8;font-size:13px">Las preferencias se guardan en este navegador.</p>
-</div>
+<section class="page" id="configuracion">
+ <h2 class="section-title">Configuración</h2>
+ <div class="panel">
+  <label for="userName">Nombre del creador</label>
+  <input class="field" id="userName" value="Jhondeivi Vallejo">
+  <label for="format">Formato de video preferido</label>
+  <select class="field" id="format">
+   <option>Vertical 9:16</option><option>Horizontal 16:9</option><option>Cuadrado 1:1</option>
+  </select>
+  <label for="quality">Calidad deseada</label>
+  <select class="field" id="quality">
+   <option>1080p</option><option>720p</option><option>4K</option>
+  </select>
+  <button class="action" onclick="saveSettings()">Guardar configuración</button>
+  <p id="settingsMessage"></p>
+ </div>
 </section>
 
-<!-- AYUDA -->
-<section class="page" id="help">
-<div class="section-heading">
-<h2>❔ Centro de Ayuda</h2>
-<p>Conoce las herramientas de CreaListo.</p>
-</div>
-<div class="panel">
-<div class="help-item">
-<b>¿Cómo comienzo un proyecto?</b>
-<p>Entra en Plantillas, elige una categoría y pulsa Usar esta plantilla. También puedes comenzar desde el Estudio de Creación.</p>
-</div>
-<div class="help-item">
-<b>¿Cómo guardo mis proyectos?</b>
-<p>Escribe el nombre y la descripción de tu idea en el Estudio y pulsa Guardar proyecto.</p>
-</div>
-<div class="help-item">
-<b>¿Dónde encuentro mis proyectos?</b>
-<p>Entra en Mis Proyectos. Desde allí puedes buscar, abrir y eliminar tus proyectos.</p>
-</div>
-<div class="help-item">
-<b>¿CreaListo genera videos automáticamente?</b>
-<p>La interfaz permite preparar ideas y proyectos. La generación real de videos con IA requiere integrar un servicio especializado.</p>
-</div>
-<div class="help-item">
-<b>¿Dónde se guardan mis proyectos?</b>
-<p>Se guardan en el almacenamiento local del navegador de este dispositivo. No se sincronizan automáticamente entre teléfonos.</p>
-</div>
-<div class="help-item">
-<b>¿Necesito instalar una aplicación?</b>
-<p>Por ahora puedes utilizar CreaListo desde el navegador de tu teléfono o computadora.</p>
-</div>
-</div>
+<section class="page" id="ayuda">
+ <h2 class="section-title">Centro de Ayuda</h2>
+ <div class="panel">
+  <h3>¿Cómo comienzo?</h3>
+  <p>En Inicio selecciona una de las seis plantillas y pulsa «Usar esta plantilla».</p>
+  <h3>¿Cómo añado una fotografía?</h3>
+  <p>Entra en Estudio de Creación, pulsa el selector de fotografía y elige una imagen de tu dispositivo.</p>
+  <h3>¿Dónde están mis proyectos?</h3>
+  <p>En Mis Proyectos encontrarás los proyectos guardados desde este navegador.</p>
+  <h3>¿Ya genera videos con IA?</h3>
+  <p>La interfaz permite seleccionar plantillas, cargar fotos y guardar proyectos. La generación real de MP4 requiere conectar un proveedor de inteligencia artificial.</p>
+  <h3>Créditos</h3>
+  <p>CreaListo — Creado por Jhondeivi Vallejo.</p>
+ </div>
 </section>
-
 </main>
 </div>
-<div class="toast" id="toast"></div>
+<footer>CreaListo · Tu Estudio de Creación con IA · © 2026</footer>
+</div>
 
 <script>
-const templates=[
-{title:"Cinemática",category:"Cine",icon:"🎬",desc:"Acción, drama y efectos de película",duration:"0:05",image:"https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=85"},
-{title:"Productos",category:"Productos",icon:"💎",desc:"Anuncios y presentaciones premium",duration:"0:05",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85"},
-{title:"Retratos",category:"Retratos",icon:"📷",desc:"Belleza y emociones reales",duration:"0:05",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"},
-{title:"Viajes",category:"Viajes",icon:"✈️",desc:"Paisajes y aventuras",duration:"0:05",image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"},
-{title:"Fantasía 3D",category:"Fantasía",icon:"🪄",desc:"Mundos mágicos y épicos",duration:"0:05",image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85"},
-{title:"Comida",category:"Comida",icon:"🍴",desc:"Gastronomía en movimiento",duration:"0:05",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58bd?auto=format&fit=crop&w=900&q=85"}
+const pages=["inicio","estudio","proyectos","plantillas","configuracion","ayuda"];
+const names=["Cinemática","Productos","Retratos","Viajes","Fantasía 3D","Comida"];
+const descriptions=[
+ "Acción, drama y efectos de película",
+ "Anuncios y presentaciones premium",
+ "Belleza y emociones reales",
+ "Paisajes y aventuras",
+ "Mundos mágicos y épicos",
+ "Gastronomía en movimiento"
 ];
-const $=id=>document.getElementById(id);
-
-function notify(msg){
-$("toast").textContent=msg;
-$("toast").style.display="block";
-clearTimeout(window.clToast);
-window.clToast=setTimeout(()=>$("toast").style.display="none",2400);
+const pictures=[
+ "https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1000",
+ "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1000",
+ "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000",
+ "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000",
+ "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000",
+ "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000"
+];
+let selectedPhoto="";
+function go(page){
+ if(!pages.includes(page))return;
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+ if(page==="proyectos")renderProjects();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function navigate(page){
-document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
-document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-window.scrollTo({top:0,behavior:"smooth"});
-if(page==="projects")renderProjects();
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function choose(name){
+ document.getElementById("selectedTemplate").value=name;
+ document.getElementById("projectName").value="Proyecto "+name;
+ go("estudio");
 }
-document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-
-function makeCard(t){
-return `<article class="template-card">
-<div class="preview">
-<img src="${t.image}" alt="${t.title}" loading="lazy">
-<div class="play">▶</div>
-<div class="duration">${t.duration}</div>
-</div>
-<div class="card-info">
-<div class="card-title">${t.icon} ${t.title}</div>
-<p class="card-desc">${t.desc}</p>
-<button class="use" data-use="${t.title}">Usar esta plantilla →</button>
-</div></article>`;
-}
-function renderCards(list,target){
-$(target).innerHTML=list.map(makeCard).join("");
-$(target).querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>useTemplate(b.dataset.use)));
-}
-renderCards(templates,"homeCards");
-renderCards(templates,"templateCards");
-
-const categories=["Todas","Cine","Productos","Retratos","Viajes","Fantasía","Comida"];
-$("filters").innerHTML=categories.map(c=>`<button class="secondary" data-filter="${c}">${c}</button>`).join("");
-$("filters").querySelectorAll("[data-filter]").forEach(b=>{
-b.onclick=()=>{
-const c=b.dataset.filter;
-renderCards(c==="Todas"?templates:templates.filter(t=>t.category===c),"templateCards");
-};
+document.getElementById("photoInput").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Selecciona una imagen válida.");return;}
+ const reader=new FileReader();
+ reader.onload=e=>{
+  selectedPhoto=e.target.result;
+  const preview=document.getElementById("photoPreview");
+  preview.src=selectedPhoto;preview.classList.remove("hidden");
+ };
+ reader.readAsDataURL(file);
 });
-
-function useTemplate(name){
-const t=templates.find(x=>x.title===name);
-$("projectName").value="Proyecto "+t.title;
-$("projectType").value="Video promocional";
-$("projectIdea").value=t.title+": "+t.desc+". Crear una escena visual atractiva, con movimiento de cámara, iluminación profesional y formato vertical 9:16.";
-navigate("studio");
-notify("Plantilla seleccionada: "+name);
-}
-
 function getProjects(){
-try{return JSON.parse(localStorage.getItem("crealisto_projects")||"[]")}
-catch(e){return []}
+ try{return JSON.parse(localStorage.getItem("crealisto_projects")||"[]")}catch(e){return []}
 }
-function saveProjects(p){
-localStorage.setItem("crealisto_projects",JSON.stringify(p));
+function saveProject(){
+ const title=document.getElementById("projectName").value.trim();
+ if(!selectedPhoto){alert("Primero debes subir una fotografía.");return;}
+ const project={
+  id:Date.now(),
+  name:title||"Proyecto sin nombre",
+  template:document.getElementById("selectedTemplate").value,
+  instructions:document.getElementById("instructions").value,
+  photo:selectedPhoto,
+  date:new Date().toLocaleString()
+ };
+ const projects=getProjects();
+ projects.unshift(project);
+ try{
+  localStorage.setItem("crealisto_projects",JSON.stringify(projects));
+  alert("Proyecto guardado correctamente.");
+  go("proyectos");
+ }catch(e){
+  alert("La fotografía es demasiado grande para el almacenamiento del navegador. Prueba con una imagen más pequeña.");
+ }
 }
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-$("saveProject").onclick=()=>{
-const name=$("projectName").value.trim();
-const idea=$("projectIdea").value.trim();
-if(!name||!idea){notify("Escribe un nombre y una descripción.");return}
-const projects=getProjects();
-const editing=$("saveProject").dataset.editing;
-if(editing){
-const p=projects.find(x=>String(x.id)===editing);
-if(p){p.name=name;p.idea=idea;p.type=$("projectType").value}
-delete $("saveProject").dataset.editing;
-$("saveProject").textContent="Guardar proyecto";
-}else{
-projects.unshift({id:Date.now(),name,idea,type:$("projectType").value,date:new Date().toLocaleString()});
-}
-saveProjects(projects);
-notify("Proyecto guardado correctamente.");
-navigate("projects");
-};
-
-$("clearStudio").onclick=()=>{
-$("projectName").value="";
-$("projectIdea").value="";
-$("projectType").selectedIndex=0;
-delete $("saveProject").dataset.editing;
-$("saveProject").textContent="Guardar proyecto";
-notify("Formulario limpio.");
-};
-
 function renderProjects(){
-const q=$("projectSearch").value.toLowerCase();
-const list=getProjects().filter(p=>(p.name+" "+p.idea+" "+p.type).toLowerCase().includes(q));
-$("projectList").innerHTML=list.length?list.map(p=>`
-<div class="project">
-<b>${escapeHTML(p.name)}</b>
-<p>${escapeHTML(p.idea)}</p>
-<small>${escapeHTML(p.type)} · ${escapeHTML(p.date)}</small>
-<div class="action-row">
-<button class="secondary" data-edit="${p.id}">Abrir / Editar</button>
-<button class="danger" data-delete="${p.id}">Eliminar</button>
-</div>
-</div>`).join(""):"<p style='color:#bdc8e8'>Todavía no tienes proyectos guardados.</p>";
-
-$("projectList").querySelectorAll("[data-edit]").forEach(b=>{
-b.onclick=()=>{
-const p=getProjects().find(x=>String(x.id)===b.dataset.edit);
-if(!p)return;
-$("projectName").value=p.name;
-$("projectIdea").value=p.idea;
-$("projectType").value=p.type;
-$("saveProject").dataset.editing=p.id;
-$("saveProject").textContent="Guardar cambios";
-navigate("studio");
-};
-});
-$("projectList").querySelectorAll("[data-delete]").forEach(b=>{
-b.onclick=()=>{
-if(confirm("¿Quieres eliminar este proyecto?")){
-saveProjects(getProjects().filter(p=>String(p.id)!==b.dataset.delete));
+ const list=document.getElementById("projectList"),projects=getProjects();
+ if(!projects.length){list.innerHTML="<p>Todavía no has guardado proyectos.</p>";return;}
+ list.innerHTML=projects.map(p=>`
+  <div class="project">
+   <img src="${p.photo}" style="width:100%;max-width:230px;border-radius:12px" alt="">
+   <h3>${escapeHTML(p.name)}</h3>
+   <p>${escapeHTML(p.template)} · ${escapeHTML(p.date)}</p>
+   <p>${escapeHTML(p.instructions||"Sin instrucciones adicionales")}</p>
+   <button class="action danger" onclick="deleteProject(${p.id})">Eliminar proyecto</button>
+  </div>`).join("");
+}
+function deleteProject(id){
+ if(!confirm("¿Eliminar este proyecto?"))return;
+ localStorage.setItem("crealisto_projects",JSON.stringify(getProjects().filter(p=>p.id!==id)));
+ renderProjects();
+}
+function saveSettings(){
+ const settings={
+  name:document.getElementById("userName").value,
+  format:document.getElementById("format").value,
+  quality:document.getElementById("quality").value
+ };
+ localStorage.setItem("crealisto_settings",JSON.stringify(settings));
+ document.getElementById("settingsMessage").textContent="Configuración guardada correctamente.";
+}
+function renderTemplateLibrary(){
+ const grid=document.getElementById("templateList");
+ grid.innerHTML=names.map((name,i)=>`
+ <article class="template">
+  <div class="photo"><img src="${pictures[i]}" alt="${name}"></div>
+  <div class="template-info">
+   <div class="template-title">${name}</div>
+   <div class="template-desc">${descriptions[i]}</div>
+   <button class="use" onclick="choose('${name}')">Usar esta plantilla →</button>
+  </div>
+ </article>`).join("");
+}
+function loadSettings(){
+ try{
+  const s=JSON.parse(localStorage.getItem("crealisto_settings")||"{}");
+  if(s.name)document.getElementById("userName").value=s.name;
+  if(s.format)document.getElementById("format").value=s.format;
+  if(s.quality)document.getElementById("quality").value=s.quality;
+ }catch(e){}
+}
+renderTemplateLibrary();
 renderProjects();
-notify("Proyecto eliminado.");
-}
-};
-});
-}
-$("projectSearch").addEventListener("input",renderProjects);
-
-$("saveSettings").onclick=()=>{
-localStorage.setItem("crealisto_language",$("language").value);
-localStorage.setItem("crealisto_appearance",$("appearance").value);
-document.body.style.background=$("appearance").value==="deep"?"#030411":"";
-notify("Configuración guardada.");
-};
-$("language").value=localStorage.getItem("crealisto_language")||"es";
-$("appearance").value=localStorage.getItem("crealisto_appearance")||"dark";
+loadSettings();
 </script>
 </body>
 </html>
