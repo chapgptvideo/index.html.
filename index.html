@@ -1,834 +1,584 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#111827" name="theme-color"/>
-<meta name="description" content="CreaListo reúne herramientas gratuitas para idear, escribir, preparar y organizar contenido. Genera borradores y personalízalos antes de publicar."/>
-<meta name="author" content="Jhondeivi Vallejo"/>
-<meta name="copyright" content="© 2026 Jhondeivi Vallejo. Todos los derechos reservados."/>
-<title>CreaListo — Herramientas para creadores</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080522">
+<title>CreaListo - Estudio de Creación con IA</title>
+
 <style>
-:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#263451;--text:#f5f7ff;--muted:#aab6d0;--accent:#7c9cff;--accent2:#9c7cff;--good:#4adea2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2850 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.wrap{max-width:1080px;margin:auto;padding:22px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 28px}.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.6px}.brand span{color:var(--accent)}.pill{border:1px solid #34466c;border-radius:99px;padding:6px 11px;color:#c8d5ff;font-size:.78rem}
-.hero{padding:34px 0 28px;max-width:760px}.eyebrow{color:#aebeff;text-transform:uppercase;letter-spacing:1.8px;font-size:.75rem;font-weight:800}.hero h1{font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero h1 em{font-style:normal;color:#9fb4ff}.hero p{color:var(--muted);font-size:1.08rem;max-width:650px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:linear-gradient(110deg,var(--accent),var(--accent2));color:#081020}.btn.secondary{background:#202d49;color:var(--text);border:1px solid #35476c}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 15px}.sectionhead h2{margin:0;font-size:1.45rem}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,rgba(24,35,59,.96),rgba(16,24,42,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #0002}.card h3{margin:7px 0 4px;font-size:1.1rem}.card p{margin:0 0 14px;color:var(--muted);font-size:.9rem}.ico{font-size:1.5rem}.field{width:100%;border:1px solid #354568;background:#0d1528;color:var(--text);border-radius:11px;padding:12px;font:inherit;margin:5px 0 10px}.field::placeholder{color:#71809e}textarea.field{min-height:94px;resize:vertical}.card .btn{width:100%;margin-top:3px}.output{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#0c1427;border:1px solid #31415f;color:#e8edff;white-space:pre-wrap;font-size:.92rem}.output.show{display:block}.smallbtn{background:transparent;color:#b9c9ff;border:0;text-decoration:underline;cursor:pointer;padding:8px 0 0}
-footer{margin:36px 0 10px;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}footer strong{color:var(--text)}
-@media(max-width:700px){.wrap{padding:17px}.grid{grid-template-columns:1fr}.hero{padding-top:20px}.sectionhead{align-items:start;flex-direction:column}.nav{padding-bottom:12px}}
-
-/* Nuevas funciones integradas sin alterar la identidad visual original */
-.navright{display:flex;align-items:center;gap:10px}.navright select{max-width:190px;background:#0d1528;color:var(--text);border:1px solid #354568;border-radius:99px;padding:7px 10px;font:inherit;font-size:.82rem}
-.toolsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tab{white-space:nowrap;border:1px solid #35476c;background:#121a2e;color:#c8d5ff;border-radius:30px;padding:8px 13px;cursor:pointer;font:inherit;font-weight:700}.tab.active{background:#7c9cff20;border-color:var(--accent);color:#cbd7ff}
-.tag{border:1px solid #34466c;border-radius:99px;padding:6px 11px;color:#c8d5ff;font-size:.78rem;white-space:nowrap}.overline{color:#aebeff;text-transform:uppercase;letter-spacing:1.8px;font-size:.75rem;font-weight:800}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{border:1px solid #34466c;background:#101a2e;padding:7px 11px;border-radius:10px;color:#c8d5ff}.stat b{color:#9fb4ff}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{padding:16px;border:1px solid var(--line);border-radius:14px;background:#121a2e}.feature b{display:block;font-size:.85rem;margin:6px 0}.feature span,.note{color:var(--muted);font-size:.88rem}.pro{border:1px solid #596b9a;background:linear-gradient(110deg,#182443,#121a2e);border-radius:18px;padding:22px;margin-top:14px}.pro h3{margin:7px 0}.pro p,.pro li{color:#c5cee2}.output{overflow-wrap:anywhere}.outactions{display:none;gap:8px;flex-wrap:wrap;margin-top:8px}.outactions.show{display:flex}.btn.small{padding:8px 11px;font-size:.85rem}.btn.secondary.small{background:#202d49;color:var(--text);border:1px solid #35476c}
-@media(max-width:700px){.toolsgrid{grid-template-columns:1fr}.featuregrid{grid-template-columns:1fr}.navright select{max-width:145px}}
-
-/* Mejoras de confianza y accesibilidad: noviembre 2026 */
-.legal-panel{max-width:1120px;margin:24px auto 10px;padding:0 18px;color:var(--muted, #aab5d1);font-size:.94rem}
-.legal-panel details{background:rgba(20,29,52,.82);border:1px solid var(--line,#2b385b);border-radius:14px;margin:10px 0;padding:13px 16px}
-.legal-panel summary{cursor:pointer;color:var(--text,#f5f7ff);font-weight:800}
-.legal-panel h3{color:var(--text,#f5f7ff);margin:16px 0 6px;font-size:1rem}
-.legal-panel p,.legal-panel li{line-height:1.65}
-.legal-panel a{color:var(--accent,#9fb4ff)}
-.legal-notice{font-size:.82rem;opacity:.9}
-@media(max-width:600px){.legal-panel{padding:0 12px}.legal-panel details{padding:12px}}
-
-
-.skip-link{position:absolute;left:-9999px;top:8px;z-index:9999;background:#fff;color:#111;padding:10px 14px;border-radius:8px;font-weight:800}
-.skip-link:focus{left:12px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f6c453;outline-offset:3px}
-button:disabled{opacity:.58;cursor:not-allowed}
-
-
-.section-guide{margin:34px 0}
-.section-guide .featuregrid{margin:14px 0}
-.guide-example,.service-cta,.faq-list{margin-top:14px}
-.service-cta{border-color:#52699a;background:linear-gradient(145deg,#1a2948,#121a2e)}
-.service-cta .btn{display:inline-block;text-decoration:none;text-align:center;margin-top:8px}
-.faq-list details{padding:14px 0;border-bottom:1px solid var(--line)}
-.faq-list details:last-child{border-bottom:0}
-.faq-list summary{cursor:pointer;font-weight:800;color:var(--text)}
-.faq-list p{color:var(--muted);margin:9px 0 0}
-
-
-/* NUEVA IDENTIDAD VISUAL CREALISTO */
-:root {
-  --bg: #070b20;
-  --panel: #111a3b;
-  --line: #4652a0;
-  --accent: #a72cff;
-  --cyan: #08c8ff;
+:root{
+--bg:#07051d;
+--panel:#11152f;
+--purple:#a000ff;
+--blue:#00aaff;
+--border:#5144a2;
+--text:#fff;
+--muted:#d1d5f0;
 }
-
-body {
-  background:
-    radial-gradient(ellipse at 55% -10%, #34206f 0, transparent 42%),
-    radial-gradient(ellipse at 100% 45%, #071d55 0, transparent 42%),
-    #05091c;
+*{box-sizing:border-box}
+body{
+margin:0;color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+background:
+radial-gradient(ellipse at 50% 0%,#30105e 0%,transparent 48%),
+radial-gradient(ellipse at 5% 75%,#101e65 0%,transparent 35%),
+#07051d;
+min-height:100vh;
 }
-
-.app-layout {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
-  max-width: 1600px;
-  margin: auto;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{
+position:fixed;left:0;top:0;bottom:0;width:188px;
+z-index:20;padding:17px 10px;
+background:linear-gradient(180deg,#090824,#080e2b 75%,#101044);
+border-right:1px solid #5144a2;
+display:flex;flex-direction:column;gap:12px;
 }
-
-.sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 24px 14px;
-  background: linear-gradient(180deg, #090d28, #080d22);
-  border-right: 1px solid #333d83;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  z-index: 20;
+.logo{font-size:29px;font-weight:900;white-space:nowrap}
+.logo span{color:#00d9ff}
+.logo-icon{
+display:inline-grid;place-items:center;
+width:40px;height:40px;margin-right:5px;
+border-radius:12px;
+background:linear-gradient(135deg,#ed31ed,#00d9ff);
+color:white;
 }
-
-.logo-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 2px 4px 28px;
+.logo-sub{font-size:12px;margin-left:48px;margin-top:-4px}
+.nav{
+border:1px solid transparent;border-radius:17px;
+background:transparent;color:white;text-align:left;
+padding:14px 12px;font-size:15px;
+display:flex;align-items:center;gap:12px;
+min-height:52px;
 }
-
-.logo-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #b622ff, #08d4ff);
-  font-size: 25px;
-  color: white;
+.nav .ico{font-size:22px;width:28px;text-align:center}
+.nav.active,.nav:hover{
+background:linear-gradient(100deg,#6723ed,#173df5);
+border-color:#a58cff;
+box-shadow:0 0 22px #772bff99;
 }
-
-.logo-name {
-  font-size: 22px;
-  font-weight: 900;
+main{margin-left:188px;padding:16px 19px 15px;min-height:100vh}
+.top{
+min-height:106px;
+display:grid;
+grid-template-columns:260px minmax(250px,1fr) 240px;
+align-items:center;gap:12px;margin-bottom:13px;
 }
-
-.logo-name span {
-  color: #25d8ff;
+.brand{padding-left:5px}
+.brand .logo{font-size:31px}
+.brand .logo-sub{font-size:13px}
+.headline{text-align:center}
+.headline h1{
+font-size:clamp(22px,2.8vw,36px);
+font-style:italic;margin:0 0 9px;
+background:linear-gradient(90deg,#fff,#9bcaff,#00e1ff);
+color:transparent;background-clip:text;
 }
-
-.logo-sub {
-  font-size: 10px;
-  color: #aab6df;
+.headline p{font-size:clamp(12px,1.5vw,19px);font-style:italic;margin:0}
+.credit{
+justify-self:end;padding:13px 17px;
+border:1px solid #6577c4;border-radius:20px;
+background:#080c27;box-shadow:0 0 17px #172d7b;
+font-size:13px;display:flex;align-items:center;gap:12px;
 }
-
-.side-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 11px;
-  border: 1px solid transparent;
-  border-radius: 13px;
-  color: #dbe2ff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 13px;
+.crown{font-size:35px;color:#ffdc39}
+.credit b{display:block;color:#ffdc39;margin-top:4px}
+.page{display:none}
+.page.active{display:block}
+.home-frame{
+border:1px solid #5142a3;border-radius:28px;
+padding:18px 19px;background:linear-gradient(135deg,#080b24dd,#10143add);
+box-shadow:0 0 20px #151d64;
 }
-
-.side-link:hover,
-.side-link.active {
-  background: linear-gradient(100deg, #6524d7, #182e78);
-  border-color: #7e75ff;
-  color: white;
+.cards{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
 }
-
-.side-icon {
-  width: 22px;
-  text-align: center;
-  font-size: 18px;
+.template-card{
+overflow:hidden;border:1px solid #6554bc;
+border-radius:23px;
+background:linear-gradient(145deg,#252747,#10162f);
+box-shadow:0 5px 17px #0008,0 0 10px #8b4bff33;
 }
-
-.app-main {
-  min-width: 0;
-  padding: 0 25px 30px;
+.preview{
+height:clamp(150px,17vw,235px);
+position:relative;overflow:hidden;background:#141a40;
 }
-
-.topbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 17px 0;
-  gap: 14px;
+.preview img{width:100%;height:100%;object-fit:cover;display:block}
+.play{
+position:absolute;left:50%;top:50%;
+transform:translate(-50%,-50%);
+width:65px;height:65px;border-radius:50%;
+background:#08091cba;border:2px solid #b8b5ff;
+display:grid;place-items:center;font-size:29px;
+padding-left:5px;box-shadow:0 0 20px #7a70ff;
 }
-
-.creator-chip {
-  border: 1px solid #4254a0;
-  background: #0b1538;
-  border-radius: 13px;
-  padding: 8px 14px;
-  color: #cbd8ff;
-  font-size: 12px;
+.duration{
+position:absolute;right:10px;bottom:9px;
+background:#08091de8;padding:6px 10px;
+border-radius:10px;font-size:14px;font-weight:bold;
 }
-
-.creator-chip strong {
-  color: #ffda4e;
+.card-info{padding:11px 14px 13px}
+.card-title{font-size:21px;font-weight:bold;margin:0 0 6px}
+.card-desc{font-size:14px;color:#e1e1f4;margin:0 0 11px}
+.use{
+display:block;width:78%;margin:auto;
+border:1px solid #a38cff;border-radius:16px;
+padding:11px 8px;color:white;font-weight:bold;
+font-size:15px;
+background:linear-gradient(100deg,#b400f0,#007fe9);
+box-shadow:0 0 13px #5c43ff66;
 }
-
-.hero {
-  max-width: none;
-  text-align: center;
-  padding: 35px 10px;
-  margin: auto;
+.use:hover{filter:brightness(1.2)}
+.bottom{
+display:flex;align-items:center;gap:25px;
+margin-top:17px;
 }
-
-.hero h1 {
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
+.benefits{
+flex:1;display:flex;align-items:center;
+justify-content:space-around;gap:12px;
+padding:19px 12px;border:1px solid #5144a2;
+border-radius:28px;background:#10153b;
+box-shadow:0 0 17px #2525a255;
 }
-
-.hero h1 em {
-  background: linear-gradient(90deg, #d58aff, #46dcff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.benefit{display:flex;align-items:center;gap:9px;font-size:14px;white-space:nowrap}
+.benefit span{font-size:27px}
+.store{
+min-width:260px;padding:13px 18px;
+border:2px solid #fff0a3;border-radius:23px;
+background:linear-gradient(110deg,#ff963e,#ffed70);
+color:#24142b;text-align:center;
+box-shadow:0 0 20px #ffb33c88;
 }
-
-.hero p {
-  margin: 0 auto;
-  max-width: 740px;
-  color: #c1c9e8;
+.store .playstore{font-size:28px}
+.store b{font-size:19px;display:block}
+.store small{font-size:13px}
+.section-heading{text-align:center;margin:12px 0 22px}
+.section-heading h2{font-size:30px;margin:0 0 8px}
+.section-heading p{color:var(--muted);margin:0}
+.panel{
+background:linear-gradient(145deg,#151d40,#0c1230);
+border:1px solid #5144a2;border-radius:20px;
+padding:22px;margin:15px 0;
 }
-
-.hero .actions {
-  justify-content: center;
+.panel h3{margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field input,.field select,.field textarea,.search{
+background:#080e29;color:white;border:1px solid #5869a7;
+padding:13px;border-radius:11px;width:100%;
 }
-
-.template-section {
-  margin: 10px 0 35px;
+.field textarea{min-height:120px;resize:vertical}
+.primary,.secondary,.danger{
+border:0;border-radius:11px;padding:12px 17px;
+color:white;font-weight:bold;
 }
-
-.template-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 17px;
+.primary{background:linear-gradient(100deg,#a400ee,#087fea)}
+.secondary{background:#283969;border:1px solid #6176b5}
+.danger{background:#a52b50}
+.action-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.project{
+border:1px solid #485b9d;border-radius:15px;
+padding:16px;margin:12px 0;background:#141d3c;
 }
-
-.template-card {
-  overflow: hidden;
-  padding: 0;
-  border: 1px solid #5966bc;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #17234b, #0b1430);
-  box-shadow: 0 12px 32px #0007;
-  transition: transform .22s, border-color .22s;
+.project p{color:#d4d9ef;white-space:pre-wrap}
+.project small{color:#aeb9dc}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.help-item{padding:15px 0;border-bottom:1px solid #394979}
+.help-item:last-child{border:0}
+.help-item p{color:var(--muted);line-height:1.5}
+.toast{
+display:none;position:fixed;bottom:20px;left:50%;
+transform:translateX(-50%);background:#253b79;
+padding:13px 20px;border-radius:12px;z-index:50;
+box-shadow:0 0 15px #0008;
 }
-
-.template-card:hover {
-  transform: translateY(-4px);
-  border-color: #a88bff;
+@media(max-width:1000px){
+.top{grid-template-columns:190px 1fr 190px}
+.bottom{flex-wrap:wrap}
+.benefits{min-width:100%}
+.store{margin:auto}
 }
-
-.template-visual {
-  height: 190px;
-  position: relative;
-  overflow: hidden;
-  background: #111a39;
+@media(max-width:700px){
+.sidebar{
+position:fixed;top:0;bottom:auto;left:0;right:0;
+width:100%;height:auto;padding:7px;
+flex-direction:row;overflow-x:auto;gap:4px;
 }
-
-.template-visual video,
-.template-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.sidebar .brand-menu{display:none}
+.nav{font-size:11px;white-space:nowrap;padding:10px 9px;min-height:42px;gap:5px}
+.nav .ico{font-size:16px;width:auto}
+main{margin:0;padding:67px 9px 15px}
+.top{grid-template-columns:1fr auto;min-height:100px}
+.brand .logo{font-size:23px}
+.brand .logo-icon{width:30px;height:30px}
+.brand .logo-sub{font-size:10px;margin-left:35px}
+.headline{grid-column:1/-1;grid-row:2}
+.headline h1{font-size:21px}
+.headline p{font-size:12px}
+.credit{font-size:10px;padding:8px}
+.crown{font-size:24px}
+.home-frame{padding:9px;border-radius:18px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.preview{height:140px}
+.play{width:46px;height:46px;font-size:21px}
+.card-info{padding:9px}
+.card-title{font-size:15px}
+.card-desc{font-size:11px;min-height:28px}
+.use{width:95%;font-size:11px;padding:10px 3px}
+.duration{font-size:11px;padding:4px 7px}
+.benefits{flex-wrap:wrap;justify-content:flex-start;padding:13px}
+.benefit{font-size:11px;width:46%}
+.benefit span{font-size:21px}
+.store{min-width:220px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
 }
-
-.template-info {
-  padding: 13px 15px 15px;
-}
-
-.template-info h3 {
-  font-size: 18px;
-  margin: 0 0 5px;
-}
-
-.template-info p {
-  font-size: 12px;
-  color: #c0c9e8;
-  margin: 0 0 12px;
-}
-
-.template-info button {
-  width: 100%;
-}
-
-@media (max-width: 900px) {
-  .template-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 650px) {
-  .app-layout {
-    display: block;
-  }
-
-  .sidebar {
-    position: sticky;
-    top: 0;
-    height: auto;
-    padding: 9px;
-    flex-direction: row;
-    overflow-x: auto;
-    border-right: 0;
-    border-bottom: 1px solid #333d83;
-  }
-
-  .logo-row {
-    display: none;
-  }
-
-  .side-link {
-    white-space: nowrap;
-    padding: 9px 11px;
-  }
-
-  .app-main {
-    padding: 0 12px 24px;
-  }
-
-  .template-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .template-visual {
-    height: 205px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .template-card {
-    transition: none;
-  }
+@media(max-width:390px){
+.cards{grid-template-columns:1fr}
+.preview{height:205px}
+.card-title{font-size:19px}
+.card-desc{font-size:13px}
+.use{font-size:14px}
 }
 </style>
-
-<meta name="robots" content="index,follow,max-image-preview:large"/>
-<link rel="canonical" href="https://crealisto.crealistoideasdigitales.workers.dev/"/>
-<meta property="og:type" content="website"/>
-<meta property="og:site_name" content="CreaListo"/>
-<meta property="og:title" content="CreaListo | Herramientas prácticas para creadores de contenido"/>
-<meta property="og:description" content="Crea ideas, guiones, títulos, descripciones y planes de publicación. Herramientas gratuitas con borradores editables y consejos para personalizar tu contenido."/>
-<meta property="og:url" content="https://crealisto.crealistoideasdigitales.workers.dev/"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="CreaListo | Herramientas prácticas para creadores de contenido"/>
-<meta name="twitter:description" content="Crea ideas, guiones, títulos, descripciones y planes de publicación. Herramientas gratuitas con borradores editables y consejos para personalizar tu contenido."/>
 </head>
+
 <body>
-<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
-<div class="wrap">
-<header class="nav"><div class="brand">✦ Crea<span>Listo</span></div><div class="navright"><div aria-label="Selector de idioma" class="pill"><select aria-label="Idioma" id="lang"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="zh">中文 · 中文</option><option value="fr">FR · Français</option><option value="pt">PT · Português</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ru">RU · Русский</option></select></div></div></header>
-<main id="contenido-principal"><section class="hero">
-<div class="eyebrow" id="eyebrow">Tu caja de herramientas creativas</div>
-<h1 id="heroTitle">Ideas que inspiran.<br/><em>Contenido que conecta.</em></h1>
-<p id="heroText">Prepara ideas, guiones, descripciones y hashtags para tus videos y publicaciones. Herramientas sencillas para crear más rápido.</p>
-<div class="actions"><button class="btn" id="exploreBtn" onclick="document.getElementById('herramientas').scrollIntoView({behavior:'smooth'})">Explorar herramientas ↓</button><button class="btn secondary" id="ideaBtn" onclick="document.getElementById('ideas-tema').focus()">Crear mi primera idea</button></div>
-</section>
-<section id="analizador-referencia">
-<div class="sectionhead"><div><div class="overline">/// ASISTENTE PARA PRINCIPIANTES</div><h2>Convierte un video de referencia en tu plan de publicación</h2><p>Pega el enlace y, si puedes, añade el título, la descripción o la transcripción para obtener ideas más precisas.</p></div><span class="pill">VIDEO → CONTENIDO</span></div>
-<article class="card">
-<label for="refVideoUrl"><strong>Enlace del video de referencia</strong></label>
-<input class="field" id="refVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
-<label for="refVideoNotes"><strong>¿De qué trata el video? (opcional, recomendado)</strong></label>
-<textarea class="field" id="refVideoNotes" rows="4" placeholder="Pega aquí la transcripción, el título, la descripción o un resumen del video. Cuantos más detalles aportes, más útiles serán las sugerencias."></textarea>
-<label for="refPlatform"><strong>¿Dónde vas a publicar?</strong></label>
-<select class="field" id="refPlatform"><option>YouTube Shorts</option><option>TikTok</option><option>Instagram Reels</option><option>Facebook Reels</option><option>Otra plataforma</option></select>
-<button class="btn" type="button" onclick="analyzeReferenceVideo()">GENERAR MI KIT DE PUBLICACIÓN</button>
-<p class="note">Importante: por sí solo, el enlace no permite a esta página reproducir ni leer automáticamente el video. Pega también su transcripción, descripción o un resumen para que las propuestas se basen en su contenido. Usa el video como referencia y crea una versión propia; respeta los derechos del autor original.</p>
-<div id="refVideoResults" class="output" style="display:none"></div>
-<div id="refVideoEditable" style="display:none;margin-top:12px">
-<label for="refVideoDraft"><strong>Tu kit editable (puedes cambiarlo antes de copiar)</strong></label>
-<textarea class="field" id="refVideoDraft" rows="18"></textarea>
-<div class="actions"><button class="btn" type="button" onclick="copyReferenceDraft()">COPIAR TODO</button><button class="btn secondary" type="button" onclick="downloadReferenceDraft()">DESCARGAR TEXTO</button></div>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand-menu">
+<div class="logo">▶ Crea<span>Listo</span></div>
+<div style="font-size:11px;margin:3px 0 18px 5px">Tu Estudio de Creación con IA</div>
 </div>
-</article>
-</section>
-<section id="herramientas"><div class="sectionhead"><div><div class="overline" id="toolsOver">/// TU CAJA DE HERRAMIENTAS</div><h2 id="toolsTitle">HERRAMIENTAS PARA CREAR</h2><p id="toolsDesc">Elige una herramienta, añade algunos detalles y genera tu primer borrador.</p></div><span class="pill" id="toolsTag">15+ CREATOR TOOLS</span></div>
-<div class="tabs" id="tabs"><button class="active tab" id="tabAll" onclick="filterTools('all',this)">Todas</button><button class="tab" id="tabIdeas" onclick="filterTools('ideas',this)">Ideas</button><button class="tab" id="tabVideo" onclick="filterTools('video',this)">Video</button><button class="tab" id="tabSocial" onclick="filterTools('social',this)">Redes sociales</button><button class="tab" id="tabPlanning" onclick="filterTools('planning',this)">Planificación</button></div>
-<div class="grid" id="toolGrid">
-<article class="card" data-cat="ideas"><div class="ico">💡</div><h3>Generador de ideas</h3><p>Encuentra nuevos enfoques para cualquier tema o nicho.</p><input class="field" id="topic" placeholder="Ej. cocina, humor, tecnología"/><select class="field" id="ideaKind"><option value="viral">Ideas con gancho</option><option value="educativo">Educativas</option><option value="story">Storytelling</option><option value="challenge">Retos y desafíos</option></select><button class="btn" onclick="genIdeas()">GENERAR IDEAS</button><div class="output" id="ideasOut"></div><div class="outactions" id="ideasAct"><button class="btn small secondary" onclick="copyOut('ideasOut')">Copiar</button></div></article>
-<article class="card" data-cat="video"><div class="ico">🎬</div><h3>Creador de guiones cortos</h3><p>Estructura un Short, Reel o TikTok con gancho, desarrollo y cierre.</p><input class="field" id="scriptTopic" placeholder="Tema del video"/><select class="field" id="scriptStyle"><option>Humor</option><option>Educativo</option><option>Motivacional</option><option>Historia sorprendente</option><option>Storytelling</option></select><select class="field" id="duration"><option value="15">15 segundos</option><option selected="" value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">60 segundos</option></select><button class="btn" onclick="genScript()">CREAR GUION</button><div class="output" id="scriptOut"></div><div class="outactions" id="scriptAct"><button class="btn small secondary" onclick="copyOut('scriptOut')">Copiar</button></div></article>
-<article class="card" data-cat="social"><div class="ico">✍️</div><h3>Generador de descripciones</h3><p>Prepara un texto atractivo para acompañar tu publicación.</p><input class="field" id="captionTopic" placeholder="¿De qué trata tu publicación?"/><select class="field" id="captionTone"><option>Cercano y natural</option><option>Divertido</option><option>Profesional</option><option>Emocionante</option></select><button class="btn" onclick="genCaption()">CREAR DESCRIPCIÓN</button><div class="output" id="captionOut"></div><div class="outactions" id="captionAct"><button class="btn small secondary" onclick="copyOut('captionOut')">Copiar</button></div></article>
-<article class="card" data-cat="social"><div class="ico">#️⃣</div><h3>Generador de hashtags</h3><p>Combina etiquetas relacionadas con tu contenido.</p><input class="field" id="hashTopic" placeholder="Ej. recetas fáciles"/><button class="btn" onclick="genHashtags()">GENERAR HASHTAGS</button><div class="output" id="hashOut"></div><div class="outactions" id="hashAct"><button class="btn small secondary" onclick="copyOut('hashOut')">Copiar</button></div></article>
-<article class="card" data-cat="video"><div class="ico">🔥</div><h3>Generador de ganchos</h3><p>Escribe los primeros segundos para captar atención.</p><input class="field" id="hookTopic" placeholder="Tema o idea del video"/><select class="field" id="hookTone"><option>Intrigante</option><option>Polémico pero respetuoso</option><option>Divertido</option><option>Directo</option></select><button class="btn" onclick="genHooks()">CREAR 10 GANCHOS</button><div class="output" id="hookOut"></div><div class="outactions" id="hookAct"><button class="btn small secondary" onclick="copyOut('hookOut')">Copiar</button></div></article>
-<article class="card" data-cat="video"><div class="ico">🧲</div><h3>Títulos que despiertan curiosidad</h3><p>Prueba distintos estilos de título para tu próximo video.</p><input class="field" id="titleTopic" placeholder="Tema del contenido"/><button class="btn" onclick="genTitles()">GENERAR TÍTULOS</button><div class="output" id="titleOut"></div><div class="outactions" id="titleAct"><button class="btn small secondary" onclick="copyOut('titleOut')">Copiar</button></div></article>
-<article class="card" data-cat="video"><div class="ico">🖼️</div><h3>Texto para miniaturas</h3><p>Frases cortas y potentes para la portada de tus videos.</p><input class="field" id="thumbTopic" placeholder="Tema del video"/><button class="btn" onclick="genThumb()">CREAR FRASES</button><div class="output" id="thumbOut"></div><div class="outactions" id="thumbAct"><button class="btn small secondary" onclick="copyOut('thumbOut')">Copiar</button></div></article>
-<article class="card" data-cat="social"><div class="ico">📣</div><h3>Llamados a la acción (CTA)</h3><p>Invita a comentar, compartir, guardar o seguirte.</p><input class="field" id="ctaTopic" placeholder="Objetivo o tema"/><select class="field" id="ctaGoal"><option value="comment">Conseguir comentarios</option><option value="follow">Conseguir seguidores</option><option value="share">Conseguir compartidos</option><option value="save">Conseguir guardados</option></select><button class="btn" onclick="genCTA()">GENERAR CTA</button><div class="output" id="ctaOut"></div><div class="outactions" id="ctaAct"><button class="btn small secondary" onclick="copyOut('ctaOut')">Copiar</button></div></article>
-<article class="card" data-cat="social"><div class="ico">👤</div><h3>Biografía para redes</h3><p>Crea una bio clara para presentar tu canal o marca.</p><input class="field" id="bioName" placeholder="Nombre del canal o proyecto"/><input class="field" id="bioNiche" placeholder="¿Qué contenido publicas?"/><button class="btn" onclick="genBio()">CREAR BIO</button><div class="output" id="bioOut"></div><div class="outactions" id="bioAct"><button class="btn small secondary" onclick="copyOut('bioOut')">Copiar</button></div></article>
-<article class="card" data-cat="planning"><div class="ico">🗓️</div><h3>Calendario de contenido</h3><p>Prepara una semana de publicaciones para tu temática.</p><input class="field" id="calendarTopic" placeholder="Tu tema o nicho"/><select class="field" id="calendarPlatform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option><option>Facebook</option><option>Varias plataformas</option></select><button class="btn" onclick="genCalendar()">PLANIFICAR 7 DÍAS</button><div class="output" id="calendarOut"></div><div class="outactions" id="calendarAct"><button class="btn small secondary" onclick="copyOut('calendarOut')">Copiar</button></div></article>
-<article class="card" data-cat="planning"><div class="ico">♻️</div><h3>Reciclador de contenido</h3><p>Convierte una idea en formatos distintos para tus redes.</p><textarea class="field" id="repurposeText" placeholder="Pega aquí una idea, texto o resumen..."></textarea><button class="btn" onclick="genRepurpose()">REUTILIZAR CONTENIDO</button><div class="output" id="repurposeOut"></div><div class="outactions" id="repurposeAct"><button class="btn small secondary" onclick="copyOut('repurposeOut')">Copiar</button></div></article>
-<article class="card" data-cat="video"><div class="ico">🎙️</div><h3>Ideas para voz en off</h3><p>Prepara una narración corta para acompañar tus imágenes.</p><input class="field" id="voiceTopic" placeholder="Tema o escena"/><select class="field" id="voiceMood"><option>Misterioso</option><option>Emocionante</option><option>Divertido</option><option>Informativo</option></select><button class="btn" onclick="genVoice()">CREAR NARRACIÓN</button><div class="output" id="voiceOut"></div><div class="outactions" id="voiceAct"><button class="btn small secondary" onclick="copyOut('voiceOut')">Copiar</button></div></article>
-<article class="card" data-cat="ideas"><div class="ico">🧪</div><h3>Mejorador de ideas</h3><p>Convierte una idea sencilla en un concepto más completo.</p><textarea class="field" id="improveText" placeholder="Escribe tu idea inicial..."></textarea><button class="btn" onclick="genImprove()">MEJORAR MI IDEA</button><div class="output" id="improveOut"></div><div class="outactions" id="improveAct"><button class="btn small secondary" onclick="copyOut('improveOut')">Copiar</button></div></article>
-<article class="card" data-cat="ideas"><div class="ico">📺</div><h3>Planificador de series de videos</h3><p>Convierte un tema en una serie de episodios para que la audiencia quiera volver.</p><input class="field" id="seriesTopic" placeholder="Tema de tu serie"/><button class="btn" onclick="genSeries()">CREAR SERIE DE 5 EPISODIOS</button><div class="output" id="seriesOut"></div><div class="outactions" id="seriesAct"><button class="btn small secondary" onclick="copyOut('seriesOut')">Copiar</button></div></article>
-<article class="card" data-cat="planning"><div class="ico">✅</div><h3>Checklist antes de publicar</h3><p>Revisa los elementos importantes de tu publicación.</p><div id="checklist"><label><input type="checkbox"/> El inicio capta la atención</label><br/><label><input type="checkbox"/> El audio se entiende</label><br/><label><input type="checkbox"/> El texto no tapa elementos importantes</label><br/><label><input type="checkbox"/> Revisé ortografía y datos</label><br/><label><input type="checkbox"/> Añadí una llamada a la acción</label><br/><label><input type="checkbox"/> Revisé título, descripción y portada</label></div><p class="note" id="checkNote">Marca cada punto a medida que lo revises.</p></article>
-</div></section>
-<section class="section-guide" id="guia-practica" aria-labelledby="guia-title">
-  <div class="sectionhead"><div>
-    <div class="overline">/// APRENDE A USAR LAS HERRAMIENTAS</div>
-    <h2 id="guia-title">De un borrador a una publicación con tu propia voz</h2>
-    <p>Un resultado automático es solo el punto de partida. Esta guía te ayuda a convertirlo en contenido útil y original.</p>
-  </div><span class="tag">GUÍA PRÁCTICA</span></div>
-  <div class="featuregrid">
-    <article class="feature"><b>1. Define a quién ayudas</b><span>Describe una audiencia concreta y el problema o pregunta que quieres resolver. Evita temas demasiado amplios.</span></article>
-    <article class="feature"><b>2. Añade experiencia real</b><span>Incluye un ejemplo propio, una demostración, una comparación o un aprendizaje que no aparezca en el borrador genérico.</span></article>
-    <article class="feature"><b>3. Comprueba y edita</b><span>Verifica nombres, cifras y afirmaciones. Reescribe con tu tono y confirma que tienes permiso para usar imágenes, música y clips.</span></article>
-  </div>
-  <div class="card guide-example">
-    <h3>Ejemplo: cómo mejorar una idea genérica</h3>
-    <p><strong>Borrador:</strong> “5 consejos para ahorrar dinero”.</p>
-    <p><strong>Versión con valor:</strong> “Probé separar el dinero del transporte y la comida durante una semana: estos fueron los tres gastos que más me sorprendieron”.</p>
-    <p class="note">El segundo enfoque necesita una experiencia real y datos propios. No inventes pruebas, resultados ni testimonios.</p>
-  </div>
-</section>
-<section class="section-guide" id="servicios" aria-labelledby="servicios-title">
-  <div class="sectionhead"><div>
-    <div class="overline">/// SERVICIOS PERSONALIZADOS</div>
-    <h2 id="servicios-title">¿Necesitas ayuda con tu contenido?</h2>
-    <p>Además de las herramientas gratuitas, puedes consultar por un trabajo personalizado. Cada solicitud se revisa antes de confirmar alcance, plazo y precio.</p>
-  </div><span class="tag">SOLICITUD POR CORREO</span></div>
-  <div class="grid">
-    <article class="card"><div class="ico">🧭</div><h3>Kit de lanzamiento de canal</h3><p>Definición de enfoque, descripción del canal, ideas iniciales y una estructura editorial para empezar con claridad.</p></article>
-    <article class="card"><div class="ico">🗓️</div><h3>Plan de contenido personalizado</h3><p>Calendario inicial, formatos, objetivos y lista de comprobación adaptados al tema y al tiempo disponible.</p></article>
-    <article class="card"><div class="ico">✍️</div><h3>Revisión de guiones y títulos</h3><p>Revisión de claridad, estructura, precisión y adecuación al público. No se prometen visualizaciones ni resultados comerciales.</p></article>
-  </div>
-  <div class="card service-cta">
-    <h3>Solicita una propuesta</h3>
-    <p>Cuéntanos qué quieres conseguir y qué material ya tienes. Recibirás una respuesta para valorar el alcance; enviar el correo no implica contratar ni realizar un pago.</p>
-    <a class="btn" href="mailto:cp7270631@gmail.com?subject=Consulta%20sobre%20servicios%20de%20CreaListo&body=Hola%2C%20quiero%20consultar%20por%20un%20servicio%20de%20CreaListo.%0A%0AMi%20proyecto%3A%0AQu%C3%A9%20necesito%3A%0APlazo%20aproximado%3A">Consultar por correo</a>
-  </div>
-</section>
-<section class="section-guide" id="preguntas-frecuentes" aria-labelledby="faq-title">
-  <div class="sectionhead"><div><div class="overline">/// RESPUESTAS CLARAS</div><h2 id="faq-title">Preguntas frecuentes</h2></div></div>
-  <div class="card faq-list">
-    <details><summary>¿CreaListo usa inteligencia artificial conectada?</summary><p>No. Las herramientas actuales funcionan con plantillas y lógica local en el navegador. No leen tendencias en tiempo real ni analizan automáticamente un video solo por recibir su enlace.</p></details>
-    <details><summary>¿Puedo publicar el resultado tal como aparece?</summary><p>Es mejor no hacerlo sin revisarlo. Añade ejemplos propios, comprueba los datos, adapta el lenguaje a tu audiencia y confirma los derechos de cualquier material externo.</p></details>
-    <details><summary>¿Las herramientas garantizan visitas o monetización?</summary><p>No. CreaListo ayuda a organizar borradores, pero el rendimiento depende de la calidad del contenido, la audiencia, la plataforma y muchos otros factores.</p></details>
-    <details><summary>¿Cómo solicito un servicio?</summary><p>Usa el correo de contacto. Describe tu objetivo y el trabajo que necesitas. El alcance y cualquier precio se confirman antes de aceptar un encargo.</p></details>
-  </div>
+<button class="nav active" data-page="home"><span class="ico">⌂</span>Inicio</button>
+<button class="nav" data-page="studio"><span class="ico">✿</span>Estudio de Creación</button>
+<button class="nav" data-page="projects"><span class="ico">📁</span>Mis Proyectos</button>
+<button class="nav" data-page="templates"><span class="ico">▣</span>Plantillas</button>
+<button class="nav" data-page="settings"><span class="ico">⚙</span>Configuración</button>
+<button class="nav" data-page="help"><span class="ico">❔</span>Ayuda</button>
+</aside>
+
+<main>
+<header class="top">
+<div class="brand">
+<div class="logo"><span class="logo-icon">▶</span>CreaListo</div>
+<div class="logo-sub">Tu Estudio de Creación con IA</div>
+</div>
+<div class="headline">
+<h1>Convierte tus ideas en videos increíbles</h1>
+<p>Elige una plantilla, sube tu foto y deja que la IA haga la magia</p>
+</div>
+<div class="credit">
+<span class="crown">👑</span>
+<div>Creado por:<b>Jhondeivi Vallejo</b></div>
+</div>
+</header>
+
+<!-- INICIO -->
+<section class="page active" id="home">
+<div class="home-frame">
+<div class="cards" id="homeCards"></div>
+</div>
+<div class="bottom">
+<div class="benefits">
+<div class="benefit"><span>⚡</span>Rápido y Fácil</div>
+<div class="benefit"><span>⭐</span>Resultados Profesionales</div>
+<div class="benefit"><span>☁️</span>100% en la Nube</div>
+<div class="benefit"><span>🚀</span>Listo para Android</div>
+</div>
+<div class="store">
+<span class="playstore">▶</span>
+<small>Próximamente en</small>
+<b>Google Play</b>
+</div>
+</div>
 </section>
 
-<section><div class="sectionhead"><div><div class="overline" id="proOver">/// MODO CREADOR PRO</div><h2 id="proTitle">SUGERENCIAS PRO PARA MEJORAR TU CONTENIDO</h2><p id="proDesc">Pequeñas estrategias que puedes aplicar a cualquier publicación.</p></div><span class="tag">CREATOR TIPS</span></div>
-<div class="pro"><div class="overline">✦ CREATOR BOOST</div><h3 id="proCardTitle">Haz que una idea trabaje más por ti</h3><p id="proCardText">No publiques una sola versión y te detengas. Prueba diferentes enfoques de la misma idea y observa cuál conecta mejor con tu audiencia.</p><ul id="proList"><li>Prueba 3 ganchos diferentes para el mismo video.</li><li>Convierte un video largo en varios clips cortos.</li><li>Termina con una pregunta concreta para iniciar conversación.</li><li>Revisa la retención y repite los formatos que funcionan.</li></ul><p class="note" id="proNote">Estas son recomendaciones generales; no garantizan visualizaciones ni ingresos.</p></div></section><section><div class="sectionhead"><div><div class="overline" id="aboutOver">/// HECHO PARA CREAR</div><h2 id="aboutTitle">TU ESTUDIO CREATIVO, EN UN SOLO LUGAR</h2><p id="aboutText">CreaListo reúne herramientas prácticas para creadores, emprendedores y pequeños negocios.</p></div></div><div class="featuregrid"><div class="feature">💡<b id="f1">IDEA → CONCEPTO</b><span id="f1t">Pasa de una idea suelta a un plan que puedes desarrollar.</span></div><div class="feature">🎬<b id="f2">CONCEPTO → CONTENIDO</b><span id="f2t">Prepara guiones, títulos, miniaturas y descripciones.</span></div><div class="feature">📈<b id="f3">CONTENIDO → CONSTANCIA</b><span id="f3t">Organiza publicaciones y reutiliza tu trabajo.</span></div></div><p class="note" id="disclaimer">Las herramientas generan borradores y sugerencias basadas en plantillas locales; no son una IA conectada ni consultan tendencias en tiempo real. Edita y verifica los resultados antes de publicar.</p></section></main>
-<footer><strong>CreaListo</strong> · Herramientas gratuitas para creadores.<p><a href="#guia-practica">Guía práctica</a> · <a href="#servicios">Servicios</a> · <a href="#preguntas-frecuentes">Preguntas frecuentes</a> · <a href="#informacion-legal">Privacidad y condiciones</a></p><br/>Los resultados son ideas iniciales: revísalos, personalízalos y comprueba que sean adecuados antes de publicar.<br/><span id="year"></span> · Hecho para crear.<br/>© <strong>Jhondeivi Vallejo</strong>. Todos los derechos reservados.<div class="legal-panel" id="informacion-legal" aria-label="Información legal y de confianza">
-  <details><summary>Sobre este proyecto</summary>
-    <h3>Quién está detrás</h3>
-    <p>Este proyecto es creado y mantenido por <strong>Jhondeivi Vallejo</strong>. Su propósito es ofrecer herramientas y experiencias digitales gratuitas, claras y fáciles de usar.</p>
-    <p>Los resultados generados por las herramientas son sugerencias o contenido de entretenimiento; el usuario debe revisarlos y decidir cómo utilizarlos.</p>
-  </details>
-  <details><summary>Política de privacidad</summary>
-    <h3>Datos y funcionamiento de la versión actual</h3>
-    <p>En esta versión no se solicita crear una cuenta, no hay formularios para enviar datos personales y las herramientas funcionan en el navegador del visitante. El código revisado no incorpora Google Analytics, píxeles publicitarios, formularios de registro ni llamadas a servicios externos para generar los resultados. Los borradores se generan localmente en el navegador y no se envían a un servidor de CreaListo.</p>
-    <p>El sitio está alojado mediante servicios de Cloudflare. Como cualquier proveedor de alojamiento y seguridad web, Cloudflare puede procesar información técnica de las solicitudes (por ejemplo, dirección IP, datos del navegador y registros de seguridad) para entregar y proteger el servicio. Consulta también la <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">política de privacidad de Cloudflare</a>.</p>
-    <p>Esta política describe el código de esta versión. Si se añaden analítica, publicidad, cookies, formularios, cuentas o integraciones de terceros, esta política deberá actualizarse antes de activar esas funciones y se explicará qué datos se recogen, con qué finalidad y cómo gestionar las preferencias aplicables.</p>
-    <p>Para solicitar información o plantear una consulta de privacidad, escribe a <a href="mailto:cp7270631@gmail.com">cp7270631@gmail.com</a>.</p>
-  </details>
-  <details><summary>Condiciones de uso</summary>
-    <h3>Uso responsable</h3>
-    <ul>
-      <li>Puedes utilizar las herramientas para crear borradores, ideas y actividades personales.</li>
-      <li>Revisa los resultados antes de publicarlos; no se garantiza que sean exactos, exclusivos, adecuados para todos los contextos o libres de coincidencias con otros textos.</li>
-      <li>Eres responsable de comprobar los derechos de autor, permisos, datos y reglas de las plataformas donde publiques el material.</li>
-      <li>No utilices el sitio para actividades ilegales, engañosas, abusivas o que vulneren derechos de terceros.</li>
-      <li>El proyecto puede actualizar sus herramientas para corregir errores y mejorar la experiencia. No se garantiza disponibilidad ininterrumpida.</li>
-    </ul>
-    <p>El uso del sitio implica aceptar estas condiciones. Si no estás de acuerdo, deja de utilizarlo.</p>
-  </details>
-  <details><summary>Contacto y correcciones</summary>
-    <p>Para consultas, sugerencias, reportar errores o solicitar correcciones, escribe a <a href="mailto:cp7270631@gmail.com">cp7270631@gmail.com</a>.</p>
-  </details>
-  <p class="legal-notice">Información revisada para la versión actual del sitio. Última actualización: 29 de noviembre de 2026. Se actualizará si cambian las funciones o los proveedores.</p>
+<!-- ESTUDIO -->
+<section class="page" id="studio">
+<div class="section-heading">
+<h2>✦ Estudio de Creación</h2>
+<p>Prepara y organiza tus ideas para crear contenido.</p>
 </div>
-</footer>
+<div class="panel">
+<div class="form-grid">
+<label class="field">Nombre del proyecto
+<input id="projectName" placeholder="Mi nuevo video">
+</label>
+<label class="field">Tipo de creación
+<select id="projectType">
+<option>Texto a video</option>
+<option>Imagen a video</option>
+<option>Video promocional</option>
+<option>Video cinematográfico</option>
+<option>Contenido para redes sociales</option>
+</select>
+</label>
+<label class="field full">Describe tu idea
+<textarea id="projectIdea" placeholder="Describe la escena, el movimiento, el estilo y lo que quieres conseguir..."></textarea>
+</label>
+<label class="field full">Imagen de referencia (opcional)
+<input id="projectImage" type="file" accept="image/*">
+</label>
 </div>
+<div class="action-row">
+<button class="primary" id="saveProject">Guardar proyecto</button>
+<button class="secondary" id="clearStudio">Limpiar</button>
+</div>
+<p style="color:#bdc8e8;font-size:13px;margin-top:18px">
+El estudio permite preparar y guardar proyectos. Para generar videos MP4 con IA será necesario conectar un proveedor de generación.
+</p>
+</div>
+</section>
+
+<!-- MIS PROYECTOS -->
+<section class="page" id="projects">
+<div class="section-heading">
+<h2>📁 Mis Proyectos</h2>
+<p>Busca, abre y administra tus ideas guardadas.</p>
+</div>
+<div class="panel">
+<input class="search" id="projectSearch" placeholder="Buscar un proyecto...">
+<div id="projectList"></div>
+</div>
+</section>
+
+<!-- PLANTILLAS -->
+<section class="page" id="templates">
+<div class="section-heading">
+<h2>▣ Galería de Plantillas</h2>
+<p>Explora categorías y encuentra el estilo que necesitas.</p>
+</div>
+<div class="panel">
+<div class="filters" id="filters"></div>
+<div class="cards" id="templateCards"></div>
+</div>
+</section>
+
+<!-- CONFIGURACIÓN -->
+<section class="page" id="settings">
+<div class="section-heading">
+<h2>⚙ Configuración</h2>
+<p>Personaliza tus preferencias de CreaListo.</p>
+</div>
+<div class="panel">
+<div class="form-grid">
+<label class="field">Idioma
+<select id="language">
+<option value="es">Español</option>
+<option value="en">English</option>
+<option value="zh">中文</option>
+</select>
+</label>
+<label class="field">Apariencia
+<select id="appearance">
+<option value="dark">Oscura futurista</option>
+<option value="deep">Oscura profunda</option>
+</select>
+</label>
+</div>
+<div class="action-row">
+<button class="primary" id="saveSettings">Guardar configuración</button>
+</div>
+<p style="color:#bdc8e8;font-size:13px">Las preferencias se guardan en este navegador.</p>
+</div>
+</section>
+
+<!-- AYUDA -->
+<section class="page" id="help">
+<div class="section-heading">
+<h2>❔ Centro de Ayuda</h2>
+<p>Conoce las herramientas de CreaListo.</p>
+</div>
+<div class="panel">
+<div class="help-item">
+<b>¿Cómo comienzo un proyecto?</b>
+<p>Entra en Plantillas, elige una categoría y pulsa Usar esta plantilla. También puedes comenzar desde el Estudio de Creación.</p>
+</div>
+<div class="help-item">
+<b>¿Cómo guardo mis proyectos?</b>
+<p>Escribe el nombre y la descripción de tu idea en el Estudio y pulsa Guardar proyecto.</p>
+</div>
+<div class="help-item">
+<b>¿Dónde encuentro mis proyectos?</b>
+<p>Entra en Mis Proyectos. Desde allí puedes buscar, abrir y eliminar tus proyectos.</p>
+</div>
+<div class="help-item">
+<b>¿CreaListo genera videos automáticamente?</b>
+<p>La interfaz permite preparar ideas y proyectos. La generación real de videos con IA requiere integrar un servicio especializado.</p>
+</div>
+<div class="help-item">
+<b>¿Dónde se guardan mis proyectos?</b>
+<p>Se guardan en el almacenamiento local del navegador de este dispositivo. No se sincronizan automáticamente entre teléfonos.</p>
+</div>
+<div class="help-item">
+<b>¿Necesito instalar una aplicación?</b>
+<p>Por ahora puedes utilizar CreaListo desde el navegador de tu teléfono o computadora.</p>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const $=id=>document.getElementById(id), clean=v=>v.trim().replace(/[<>]/g,'');
-function output(id,act,text){$(id).textContent=text;$(id).classList.add('show');$(act).classList.add('show')}
-function copyOut(id){let text=$(id).textContent;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>alert('¡Copiado!')).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
-function fallbackCopy(t){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('¡Copiado!')}
-function filterTools(cat,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#toolGrid .card').forEach(c=>c.style.display=cat==='all'||c.dataset.cat===cat?'':'none')}
-function genIdeas(){let t=clean($('topic').value)||'tu tema',k=$('ideaKind').value;let sets={viral:[`El error que casi todos cometen con ${t}`,`Probé ${t} durante 7 días: esto descubrí`,`3 cosas de ${t} que ojalá hubiera sabido antes`,`La verdad sobre ${t} que pocos cuentan`,`¿Mito o realidad? Lo comprobamos con ${t}`],educativo:[`5 datos que debes conocer sobre ${t}`,`${t} explicado en menos de un minuto`,`Guía para principiantes: empieza con ${t}`,`3 errores comunes y cómo evitarlos en ${t}`,`Un consejo práctico de ${t} que puedes aplicar hoy`],story:[`La vez que ${t} cambió todo`,`Nadie esperaba este resultado relacionado con ${t}`,`De cero a experto: una historia sobre ${t}`,`El detalle que lo cambió todo en ${t}`,`Lo que aprendí después de intentarlo con ${t}`],challenge:[`Reto de 24 horas relacionado con ${t}`,`¿Puedes identificar estos 5 elementos de ${t}?`,`Pon a prueba a tus amigos con este desafío de ${t}`,`Intenta hacerlo sin cometer este error: ${t}`,`Nivel fácil, medio y difícil: desafío de ${t}`]};output('ideasOut','ideasAct',sets[k].map((x,i)=>`${i+1}. ${x}`).join('\\n'))}
-function genScript(){let t=clean($('scriptTopic').value)||'este tema',s=$('scriptStyle').value,d=$('duration').value;let hook=s==='Humor'?`“Yo creyendo que ${t} sería facilísimo…”`:s==='Educativo'?`“Si te interesa ${t}, necesitas saber esto.”`:s==='Motivacional'?`“No necesitas ser experto para empezar con ${t}.”`:s==='Historia sorprendente'?`“Lo que pasó con ${t} nadie lo vio venir.”`:`“Todo comenzó con una simple idea sobre ${t}…”`;output('scriptOut','scriptAct',`GUION DE ${d} SEGUNDOS · ${s.toUpperCase()}\\n\\n[0–3 s] GANCHO\\n${hook}\\n\\n[3–${Math.round(d*.72)} s] DESARROLLO\\nPresenta la situación o pregunta. Explica un punto clave sobre ${t}. Añade un ejemplo visual, una comparación o un giro que mantenga el interés.\\n\\n[CIERRE]\\nResume el mensaje en una frase. Termina con: “¿Qué opinas? Te leo en los comentarios.”\\n\\nIDEA VISUAL\\nUsa un cambio de plano, texto breve en pantalla y subtítulos legibles.`)}
-function genCaption(){let t=clean($('captionTopic').value)||'esta idea',tone=$('captionTone').value,lead=tone==='Divertido'?'¡Esto merece estar en tu feed! 😂':tone==='Profesional'?'Una idea útil para tener presente:':tone==='Emocionante'?'A veces, una pequeña idea puede inspirar grandes cambios.':'¡Hoy queremos compartir algo contigo!';output('captionOut','captionAct',`${lead}\\n\\n${t}. ¿Ya lo conocías o lo probarías? Cuéntanos en los comentarios.\\n\\nGuarda esta publicación para volver a ella y compártela con alguien a quien pueda servirle.`)}
-function genHashtags(){let t=clean($('hashTopic').value)||'creacion de contenido',w=t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean),base=w.join('');output('hashOut','hashAct',[...new Set([base,...w,'creadoresdecontenido','ideasparavideos','creatividad','videoscortos','contenido','inspiracion','aprendealgo'].filter(Boolean).map(x=>'#'+x))].join('  '))}
-function genHooks(){let t=clean($('hookTopic').value)||'este tema',tone=$('hookTone').value;let a=[`Espera, antes de pasar, tienes que saber esto sobre ${t}.`,`Nadie te explica esta parte de ${t}.`,`Cometí este error con ${t} para que tú no tengas que hacerlo.`,`¿Y si todo lo que sabes de ${t} estuviera incompleto?`,`Tres segundos: ¿puedes adivinar qué pasa con ${t}?`,`Esto parece sencillo, pero cambia por completo ${t}.`,`La forma más fácil de entender ${t} es esta.`,`Ojalá alguien me hubiera dicho esto antes de empezar con ${t}.`,`Mira hasta el final: el último detalle de ${t} es clave.`,`¿Tú qué harías si te pasara esto con ${t}?`];if(tone==='Divertido')a=a.map(x=>x+' 😂');if(tone==='Directo')a=a.map(x=>x.replace('Espera, antes de pasar,',''));output('hookOut','hookAct',a.map((x,i)=>`${i+1}. ${x}`).join('\\n'))}
-function genTitles(){let t=clean($('titleTopic').value)||'tu tema';output('titleOut','titleAct',[`La verdad sobre ${t} que debes conocer`,`5 cosas de ${t} que te sorprenderán`,`Probé ${t}: esto fue lo que pasó`,`¿Estás haciendo esto mal con ${t}?`,`Todo lo que necesitas saber sobre ${t}`,`Nadie habla de este detalle de ${t}`,`${t}: guía rápida para principiantes`,`El mayor mito sobre ${t}, explicado`].map((x,i)=>`${i+1}. ${x}`).join('\\n'))}
-function genThumb(){let t=clean($('thumbTopic').value)||'ESTO';output('thumbOut','thumbAct',[`¡NO LO SABÍA!`,`MIRA ESTO`,`¿ES REAL?`,`EL GRAN ERROR`,`TE SORPRENDERÁ`,`ANTES vs. DESPUÉS`,`3 CLAVES DE ${t.toUpperCase()}`,`NO COMETAS ESTO`].join('\\n'))}
-function genCTA(){let t=clean($('ctaTopic').value)||'este tema',g=$('ctaGoal').value,arr={comment:[`¿Qué opinas sobre ${t}? Te leo abajo.`,`Cuéntame tu experiencia en los comentarios.`,`¿Qué parte te sorprendió más?`],follow:[`Sígueme para descubrir más sobre ${t}.`,`Si te gusta este contenido, únete a la comunidad.`,`Activa el seguimiento para no perderte el próximo video.`],share:[`Compártelo con esa persona que necesita verlo.`,`Envíaselo a un amigo y comparen sus respuestas.`,`Si te resultó útil, pásalo a alguien más.`],save:[`Guarda este consejo para ponerlo en práctica después.`,`Déjalo guardado para cuando lo necesites.`,`Guarda esta publicación y vuelve a ella más tarde.`]};output('ctaOut','ctaAct',arr[g].join('\\n'))}
-function genBio(){let n=clean($('bioName').value)||'Mi canal',t=clean($('bioNiche').value)||'ideas y contenido';output('bioOut','bioAct',`${n} ✨\\n🎬 ${t}\\n💡 Ideas, consejos y contenido nuevo\\n👇 Sígueme y descubre algo cada día`)}
-function genCalendar(){let t=clean($('calendarTopic').value)||'tu temática',p=$('calendarPlatform').value,days=['LUNES · Consejo rápido','MARTES · Error común y solución','MIÉRCOLES · Dato curioso','JUEVES · Historia o experiencia','VIERNES · Reto para la audiencia','SÁBADO · Respuesta a una pregunta','DOMINGO · Resumen y mejores momentos'];output('calendarOut','calendarAct',`PLAN DE 7 DÍAS · ${p.toUpperCase()} · TEMA: ${t}\\n\\n`+days.map((d,i)=>`${d}\\nIdea: crea una publicación sobre ${t} con este enfoque.\\nFormato: ${['video corto','carrusel o clip','video con texto','storytelling','reto interactivo','preguntas y respuestas','recopilación'][i]}`).join('\\n\\n'))}
-function genRepurpose(){let t=clean($('repurposeText').value)||'Tu idea original';output('repurposeOut','repurposeAct',`A PARTIR DE TU IDEA:\\n${t}\\n\\n1. VIDEO CORTO\\nResume el mensaje en 20–30 segundos y abre con una pregunta.\\n\\n2. PUBLICACIÓN\\nConvierte el punto principal en un consejo breve con una imagen.\\n\\n3. HISTORIA / STORY\\nHaz una pregunta a tu audiencia relacionada con el tema.\\n\\n4. CARRUSEL\\nDivide la idea en 5 pasos o puntos clave.\\n\\n5. PREGUNTA PARA COMENTARIOS\\n¿Qué experiencia o consejo añadirías sobre este tema?`)}
-function genVoice(){let t=clean($('voiceTopic').value)||'esta historia',m=$('voiceMood').value;let start=m==='Misterioso'?'Hay algo que casi nadie nota…':m==='Emocionante'?'A veces, todo cambia en un instante…':m==='Divertido'?'Bueno, esto no salió como esperábamos…':'Hoy vamos a descubrir algo interesante…';output('voiceOut','voiceAct',`${start}\\n\\nTodo comienza con ${t}. Observa los detalles, porque cada pequeño momento nos lleva a una nueva sorpresa. Y ahora viene la parte más interesante: ¿qué harías tú?`)}
-function genSeries(){let t=clean($('seriesTopic').value)||'tu tema';let ep=[`EP. 1 · INTRODUCCIÓN: qué es ${t} y por qué debería interesarte.`,`EP. 2 · LO BÁSICO: tres conceptos que necesitas conocer sobre ${t}.`,`EP. 3 · ERRORES: fallos comunes al empezar con ${t} y cómo evitarlos.`,`EP. 4 · EXPERIMENTO: prueba una técnica o reto relacionado con ${t}.`,`EP. 5 · RESULTADOS: resume lo aprendido y pregunta a la audiencia qué tema sigue.`];output('seriesOut','seriesAct',`SERIE: ${t.toUpperCase()}\\n\\n`+ep.join('\\n\\n'))}
-function genImprove(){let t=clean($('improveText').value)||'Una idea para un video';output('improveOut','improveAct',`CONCEPTO MEJORADO\\n${t}\\n\\nOBJETIVO\\nEntretener, enseñar o resolver una duda concreta de la audiencia.\\n\\nGANCHO\\nAbre con una pregunta o una afirmación que despierte curiosidad.\\n\\nDESARROLLO\\nExplica la idea en 3 pasos, añade un ejemplo y un detalle visual.\\n\\nCIERRE\\nTermina con una conclusión breve y una pregunta para fomentar comentarios.\\n\\nVARIACIÓN\\nPrueba una versión educativa, una divertida y otra basada en una historia.`)}
-$('year').textContent=new Date().getFullYear();
-// Interface translations for the 12 selectable languages. Generated copy templates are currently Spanish-first.
-const ui={
-en:{eyebrow:"◈ YOUR CREATIVE OPERATIONS CENTER",heroTitle:"CREATE MORE.<br><em>PUBLISH BETTER.</em>",heroText:"A content creation studio in one place. Generate ideas, prepare scripts, create titles, plan posts and turn one idea into many pieces of content.",exploreBtn:"EXPLORE TOOLS ↓",ideaBtn:"CREATE AN IDEA ✦",statTools:"TOOLS",statLang:"LANGUAGES",statFree:"FREE",toolsOver:"/// YOUR TOOLBOX",toolsTitle:"TOOLS TO CREATE",toolsDesc:"Choose a tool, add a few details and generate your first draft.",tabAll:"All",tabIdeas:"Ideas",tabVideo:"Video",tabSocial:"Social media",tabPlanning:"Planning",proOver:"/// CREATOR PRO MODE",proTitle:"PRO TIPS TO IMPROVE YOUR CONTENT",proDesc:"Small strategies you can apply to any post.",proCardTitle:"Make one idea work harder for you",proCardText:"Try different angles of the same idea and see which one connects best with your audience.",aboutTitle:"YOUR CREATIVE STUDIO, IN ONE PLACE",aboutText:"CreaListo brings practical tools together for creators, entrepreneurs and small businesses.",footerText:"Tools for content creators.",disclaimer:"Tools generate drafts and suggestions using local templates; they are not connected AI and do not check live trends. Edit and verify results before publishing."},
-pt:{eyebrow:"◈ SEU CENTRO DE OPERAÇÕES CRIATIVAS",heroTitle:"CRIE MAIS.<br><em>PUBLIQUE MELHOR.</em>",heroText:"Um estúdio de criação de conteúdo em um só lugar. Gere ideias, prepare roteiros, crie títulos e planeje publicações.",exploreBtn:"EXPLORAR FERRAMENTAS ↓",ideaBtn:"CRIAR UMA IDEIA ✦",statTools:"FERRAMENTAS",statLang:"IDIOMAS",statFree:"GRÁTIS",toolsOver:"/// SUA CAIXA DE FERRAMENTAS",toolsTitle:"FERRAMENTAS PARA CRIAR",toolsDesc:"Escolha uma ferramenta, adicione detalhes e gere seu primeiro rascunho.",tabAll:"Todas",tabIdeas:"Ideias",tabVideo:"Vídeo",tabSocial:"Redes sociais",tabPlanning:"Planejamento",proOver:"/// MODO CRIADOR PRO",proTitle:"DICAS PRO PARA MELHORAR SEU CONTEÚDO",proDesc:"Pequenas estratégias para qualquer publicação.",proCardTitle:"Faça uma ideia render mais",proCardText:"Teste diferentes abordagens da mesma ideia e observe qual conecta melhor com seu público.",aboutTitle:"SEU ESTÚDIO CRIATIVO EM UM SÓ LUGAR",aboutText:"CreaListo reúne ferramentas práticas para criadores, empreendedores e pequenos negócios.",footerText:"Ferramentas para criadores de conteúdo.",disclaimer:"As ferramentas geram rascunhos com modelos locais; não são uma IA conectada nem consultam tendências em tempo real."},
-fr:{eyebrow:"◈ VOTRE CENTRE DE CRÉATION",heroTitle:"CRÉEZ PLUS.<br><em>PUBLIEZ MIEUX.</em>",heroText:"Un studio de création de contenu au même endroit. Générez des idées, préparez des scripts, créez des titres et planifiez vos publications.",exploreBtn:"EXPLORER LES OUTILS ↓",ideaBtn:"CRÉER UNE IDÉE ✦",statTools:"OUTILS",statLang:"LANGUES",statFree:"GRATUIT",toolsOver:"/// VOTRE BOÎTE À OUTILS",toolsTitle:"OUTILS DE CRÉATION",toolsDesc:"Choisissez un outil, ajoutez des détails et générez un brouillon.",tabAll:"Tout",tabIdeas:"Idées",tabVideo:"Vidéo",tabSocial:"Réseaux sociaux",tabPlanning:"Planification",proOver:"/// MODE CRÉATEUR PRO",proTitle:"CONSEILS PRO POUR AMÉLIORER VOTRE CONTENU",proDesc:"Des stratégies simples pour vos publications.",proCardTitle:"Tirez le meilleur de chaque idée",proCardText:"Testez plusieurs angles d'une même idée et observez celui qui plaît le plus.",aboutTitle:"VOTRE STUDIO CRÉATIF AU MÊME ENDROIT",aboutText:"CreaListo rassemble des outils pratiques pour les créateurs et les petites entreprises.",footerText:"Outils pour créateurs de contenu.",disclaimer:"Les outils utilisent des modèles locaux; ils ne sont pas une IA connectée et ne consultent pas les tendances en direct."},
-de:{eyebrow:"◈ DEIN KREATIVES KONTROLLZENTRUM",heroTitle:"MEHR ERSCHAFFEN.<br><em>BESSER VERÖFFENTLICHEN.</em>",heroText:"Ein Content-Studio an einem Ort. Erstelle Ideen, Skripte, Titel und plane Beiträge.",exploreBtn:"TOOLS ENTDECKEN ↓",ideaBtn:"IDEE ERSTELLEN ✦",statTools:"TOOLS",statLang:"SPRACHEN",statFree:"KOSTENLOS",toolsOver:"/// DEINE TOOLBOX",toolsTitle:"TOOLS ZUM ERSTELLEN",toolsDesc:"Wähle ein Tool und erstelle deinen ersten Entwurf.",tabAll:"Alle",tabIdeas:"Ideen",tabVideo:"Video",tabSocial:"Soziale Medien",tabPlanning:"Planung",proOver:"/// CREATOR-PRO-MODUS",proTitle:"PRO-TIPPS FÜR BESSERE INHALTE",proDesc:"Einfache Strategien für deine Beiträge.",proCardTitle:"Hol mehr aus einer Idee heraus",proCardText:"Teste verschiedene Blickwinkel derselben Idee.",aboutTitle:"DEIN KREATIVSTUDIO AN EINEM ORT",aboutText:"CreaListo bietet praktische Tools für Creator und kleine Unternehmen.",footerText:"Tools für Content Creator.",disclaimer:"Die Tools nutzen lokale Vorlagen, keine verbundene KI und keine Live-Trends."},
-it:{eyebrow:"◈ IL TUO CENTRO CREATIVO",heroTitle:"CREA DI PIÙ.<br><em>PUBBLICA MEGLIO.</em>",heroText:"Uno studio per creare contenuti in un unico posto. Genera idee, prepara script, titoli e pianifica i post.",exploreBtn:"ESPLORA GLI STRUMENTI ↓",ideaBtn:"CREA UN'IDEA ✦",statTools:"STRUMENTI",statLang:"LINGUE",statFree:"GRATUITO",toolsOver:"/// LA TUA CASSETTA DEGLI ATTREZZI",toolsTitle:"STRUMENTI PER CREARE",toolsDesc:"Scegli uno strumento e genera la tua prima bozza.",tabAll:"Tutti",tabIdeas:"Idee",tabVideo:"Video",tabSocial:"Social",tabPlanning:"Pianificazione",proOver:"/// MODALITÀ CREATOR PRO",proTitle:"CONSIGLI PRO PER MIGLIORARE I CONTENUTI",proDesc:"Strategie semplici per ogni pubblicazione.",proCardTitle:"Ottieni di più da ogni idea",proCardText:"Prova diverse prospettive della stessa idea.",aboutTitle:"IL TUO STUDIO CREATIVO IN UN UNICO POSTO",aboutText:"CreaListo offre strumenti pratici per creator e piccole imprese.",footerText:"Strumenti per creator.",disclaimer:"Gli strumenti usano modelli locali, non un'IA connessa né tendenze in tempo reale."},
-zh:{eyebrow:"◈ 创意工作中心",heroTitle:"创作更多。<br><em>发布更好。</em>",heroText:"一站式内容创作工作室。生成创意、脚本、标题并规划发布。",exploreBtn:"探索工具 ↓",ideaBtn:"创建创意 ✦",statTools:"工具",statLang:"语言",statFree:"免费",toolsOver:"/// 你的工具箱",toolsTitle:"创作工具",toolsDesc:"选择工具并生成初稿。",tabAll:"全部",tabIdeas:"创意",tabVideo:"视频",tabSocial:"社交媒体",tabPlanning:"规划",proOver:"/// 专业创作者模式",proTitle:"提升内容的专业建议",proDesc:"适用于各种帖子的简单策略。",proCardTitle:"让一个创意发挥更大价值",proCardText:"尝试同一创意的不同角度。",aboutTitle:"一站式创意工作室",aboutText:"CreaListo 为创作者和小型企业提供实用工具。",footerText:"内容创作者工具。",disclaimer:"工具使用本地模板生成草稿，并非联网 AI，也不查询实时趋势。"},
-ja:{eyebrow:"◈ クリエイティブ・センター",heroTitle:"もっと作ろう。<br><em>もっと良く発信。</em>",heroText:"アイデア、台本、タイトル作成から投稿計画まで、ひとつの場所で。",exploreBtn:"ツールを見る ↓",ideaBtn:"アイデアを作成 ✦",statTools:"ツール",statLang:"言語",statFree:"無料",toolsOver:"/// ツールボックス",toolsTitle:"クリエイティブツール",toolsDesc:"ツールを選んで下書きを作成しましょう。",tabAll:"すべて",tabIdeas:"アイデア",tabVideo:"動画",tabSocial:"SNS",tabPlanning:"計画",proOver:"/// クリエイターPRO",proTitle:"コンテンツを改善するプロのヒント",proDesc:"投稿に使える簡単な戦略。",proCardTitle:"ひとつのアイデアを最大限に活用",proCardText:"同じアイデアを別の切り口で試しましょう。",aboutTitle:"ひとつの場所にあなたの制作スタジオ",aboutText:"CreaListo はクリエイター向けの実用ツールをまとめています。",footerText:"コンテンツクリエイター向けツール。",disclaimer:"ツールはローカルテンプレートを使用します。接続AIやリアルタイムトレンドではありません。"},
-ko:{eyebrow:"◈ 크리에이터 작업 센터",heroTitle:"더 많이 만들고.<br><em>더 잘 게시하세요.</em>",heroText:"아이디어, 대본, 제목 생성과 게시물 계획을 한곳에서 해결하세요.",exploreBtn:"도구 둘러보기 ↓",ideaBtn:"아이디어 만들기 ✦",statTools:"도구",statLang:"언어",statFree:"무료",toolsOver:"/// 도구 상자",toolsTitle:"콘텐츠 제작 도구",toolsDesc:"도구를 선택하고 초안을 만들어 보세요.",tabAll:"전체",tabIdeas:"아이디어",tabVideo:"동영상",tabSocial:"소셜 미디어",tabPlanning:"계획",proOver:"/// 크리에이터 PRO 모드",proTitle:"콘텐츠 개선을 위한 프로 팁",proDesc:"모든 게시물에 적용할 수 있는 간단한 전략.",proCardTitle:"하나의 아이디어를 더 크게 활용하세요",proCardText:"같은 아이디어를 여러 방식으로 시도해 보세요.",aboutTitle:"한곳에 모인 크리에이티브 스튜디오",aboutText:"CreaListo는 크리에이터를 위한 실용적인 도구를 제공합니다.",footerText:"콘텐츠 크리에이터 도구.",disclaimer:"도구는 로컬 템플릿을 사용하며 연결된 AI나 실시간 트렌드를 사용하지 않습니다."},
-ar:{eyebrow:"◈ مركزك الإبداعي",heroTitle:"اصنع المزيد.<br><em>انشر بشكل أفضل.</em>",heroText:"استوديو لإنشاء المحتوى في مكان واحد. أنشئ الأفكار والنصوص والعناوين وخطط المنشورات.",exploreBtn:"استكشف الأدوات ↓",ideaBtn:"أنشئ فكرة ✦",statTools:"أدوات",statLang:"لغات",statFree:"مجاني",toolsOver:"/// صندوق أدواتك",toolsTitle:"أدوات الإبداع",toolsDesc:"اختر أداة وأنشئ مسودتك الأولى.",tabAll:"الكل",tabIdeas:"أفكار",tabVideo:"فيديو",tabSocial:"التواصل الاجتماعي",tabPlanning:"التخطيط",proOver:"/// وضع المحترفين",proTitle:"نصائح احترافية لتحسين المحتوى",proDesc:"استراتيجيات بسيطة لكل منشور.",proCardTitle:"استفد أكثر من كل فكرة",proCardText:"جرّب زوايا مختلفة للفكرة نفسها.",aboutTitle:"استوديو إبداعي في مكان واحد",aboutText:"يجمع CreaListo أدوات عملية لصنّاع المحتوى.",footerText:"أدوات لصنّاع المحتوى.",disclaimer:"تستخدم الأدوات قوالب محلية؛ وليست ذكاءً اصطناعياً متصلاً ولا تتحقق من الاتجاهات المباشرة."},
-hi:{eyebrow:"◈ आपका क्रिएटिव केंद्र",heroTitle:"ज़्यादा बनाएँ।<br><em>बेहतर प्रकाशित करें।</em>",heroText:"एक ही जगह पर कंटेंट बनाने का स्टूडियो। आइडिया, स्क्रिप्ट, शीर्षक बनाएँ और पोस्ट की योजना बनाएँ।",exploreBtn:"टूल देखें ↓",ideaBtn:"आइडिया बनाएँ ✦",statTools:"टूल",statLang:"भाषाएँ",statFree:"मुफ़्त",toolsOver:"/// आपका टूलबॉक्स",toolsTitle:"बनाने के टूल",toolsDesc:"टूल चुनें और पहला ड्राफ़्ट बनाएँ।",tabAll:"सभी",tabIdeas:"आइडिया",tabVideo:"वीडियो",tabSocial:"सोशल मीडिया",tabPlanning:"योजना",proOver:"/// क्रिएटर प्रो मोड",proTitle:"कंटेंट बेहतर बनाने के प्रो सुझाव",proDesc:"हर पोस्ट के लिए आसान रणनीतियाँ।",proCardTitle:"एक आइडिया से और अधिक पाएँ",proCardText:"एक ही आइडिया के अलग-अलग तरीके आज़माएँ।",aboutTitle:"एक जगह आपका क्रिएटिव स्टूडियो",aboutText:"CreaListo क्रिएटर्स के लिए उपयोगी टूल देता है।",footerText:"कंटेंट क्रिएटर्स के लिए टूल।",disclaimer:"टूल स्थानीय टेम्पलेट का उपयोग करते हैं; ये कनेक्टेड AI या लाइव ट्रेंड नहीं हैं।"},
-ru:{eyebrow:"◈ ТВОРЧЕСКИЙ ЦЕНТР",heroTitle:"СОЗДАВАЙ БОЛЬШЕ.<br><em>ПУБЛИКУЙ ЛУЧШЕ.</em>",heroText:"Студия создания контента в одном месте. Генерируй идеи, сценарии, заголовки и планируй публикации.",exploreBtn:"ИНСТРУМЕНТЫ ↓",ideaBtn:"СОЗДАТЬ ИДЕЮ ✦",statTools:"ИНСТРУМЕНТЫ",statLang:"ЯЗЫКИ",statFree:"БЕСПЛАТНО",toolsOver:"/// ТВОЙ НАБОР ИНСТРУМЕНТОВ",toolsTitle:"ИНСТРУМЕНТЫ ДЛЯ СОЗДАНИЯ",toolsDesc:"Выбери инструмент и создай первый черновик.",tabAll:"Все",tabIdeas:"Идеи",tabVideo:"Видео",tabSocial:"Соцсети",tabPlanning:"Планирование",proOver:"/// РЕЖИМ CREATOR PRO",proTitle:"ПРО-СОВЕТЫ ДЛЯ УЛУЧШЕНИЯ КОНТЕНТА",proDesc:"Простые стратегии для публикаций.",proCardTitle:"Используй одну идею по максимуму",proCardText:"Проверь разные подходы к одной идее.",aboutTitle:"ТВОЯ ТВОРЧЕСКАЯ СТУДИЯ В ОДНОМ МЕСТЕ",aboutText:"CreaListo объединяет полезные инструменты для авторов.",footerText:"Инструменты для создателей контента.",disclaimer:"Инструменты используют локальные шаблоны, а не подключённый ИИ или актуальные тренды."}
-};
-const es={eyebrow:"Tu caja de herramientas creativas",heroTitle:"Ideas que inspiran.<br><em>Contenido que conecta.</em>",heroText:"Prepara ideas, guiones, descripciones y hashtags para tus videos y publicaciones. Herramientas sencillas para crear más rápido.",exploreBtn:"Explorar herramientas ↓",ideaBtn:"Crear mi primera idea",statTools:"HERRAMIENTAS",statLang:"IDIOMAS",statFree:"GRATUITO",toolsOver:"HERRAMIENTAS GRATUITAS",toolsTitle:"Herramientas gratuitas",toolsDesc:"Elige una, completa los datos y genera tu contenido.",tabAll:"Todas",tabIdeas:"Ideas",tabVideo:"Video",tabSocial:"Redes sociales",tabPlanning:"Planificación",proOver:"/// MODO CREADOR PRO",proTitle:"SUGERENCIAS PRO PARA MEJORAR TU CONTENIDO",proDesc:"Pequeñas estrategias que puedes aplicar a cualquier publicación.",proCardTitle:"Haz que una idea trabaje más por ti",proCardText:"Prueba diferentes enfoques de la misma idea y observa cuál conecta mejor con tu audiencia.",aboutTitle:"TU ESTUDIO CREATIVO, EN UN SOLO LUGAR",aboutText:"CreaListo reúne herramientas prácticas para creadores, emprendedores y pequeños negocios.",footerText:"Herramientas para creadores de contenido.",disclaimer:"Las herramientas generan borradores y sugerencias basadas en plantillas locales; no son una IA conectada ni consultan tendencias en tiempo real. Edita y verifica los resultados antes de publicar."};
-$('lang').addEventListener('change',e=>{let lang=e.target.value,t=ui[lang]||es;Object.keys(t).forEach(k=>{let el=$(k);if(el)el.innerHTML=t[k]});document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'});
+const templates=[
+{title:"Cinemática",category:"Cine",icon:"🎬",desc:"Acción, drama y efectos de película",duration:"0:05",image:"https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=85"},
+{title:"Productos",category:"Productos",icon:"💎",desc:"Anuncios y presentaciones premium",duration:"0:05",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85"},
+{title:"Retratos",category:"Retratos",icon:"📷",desc:"Belleza y emociones reales",duration:"0:05",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"},
+{title:"Viajes",category:"Viajes",icon:"✈️",desc:"Paisajes y aventuras",duration:"0:05",image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"},
+{title:"Fantasía 3D",category:"Fantasía",icon:"🪄",desc:"Mundos mágicos y épicos",duration:"0:05",image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85"},
+{title:"Comida",category:"Comida",icon:"🍴",desc:"Gastronomía en movimiento",duration:"0:05",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58bd?auto=format&fit=crop&w=900&q=85"}
+];
+const $=id=>document.getElementById(id);
 
-function analyzeReferenceVideo(){
- const url=(document.getElementById('refVideoUrl').value||'').trim();
- const notes=(document.getElementById('refVideoNotes').value||'').trim();
- const platform=document.getElementById('refPlatform').value;
- const out=document.getElementById('refVideoResults');
- if(!url){out.style.display='block';out.textContent='Pega primero el enlace del video.';return;}
- let parsed;try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch(e){out.style.display='block';out.textContent='El enlace no parece válido. Comprueba que empiece por https://';return;}
- const seed=notes||'video de referencia compartido en '+parsed.hostname;
- const short=seed.replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim().slice(0,180)||'el tema del video';
- const hooks=[`“Hay algo sobre ${short} que debes conocer…”`,`“3 detalles de ${short} que pueden sorprenderte”`,`“Antes de probar ${short}, mira esto”`,`“El error más común con ${short} y cómo evitarlo”`,`“¿Tú qué harías en esta situación?”`];
- const titles=[`Lo que necesitas saber sobre ${short}`,`3 claves de ${short} que no debes pasar por alto`,`Probé una idea inspirada en ${short}: esto aprendí`,`La guía sencilla de ${short}`];
- const hashtags=[...new Set((short.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]{3,}/g)||[]).slice(0,4).map(x=>'#'+x).concat(['#creaciondecontenido','#videoscortos','#parati','#aprendeentiktok','#creadores']))].slice(0,9);
- const description=`¿Conocías estos detalles? Hoy exploramos ${short}. Guarda este video para volver a consultarlo y cuéntame qué opinas en los comentarios. Adaptado para ${platform}.`;
- const draft=`ENLACE DE REFERENCIA\n${url}\n\nPLATAFORMA\n${platform}\n\nTÍTULOS SUGERIDOS\n${titles.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nGANCHOS PARA LOS PRIMEROS SEGUNDOS\n${hooks.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nDESCRIPCIÓN\n${description}\n\nHASHTAGS SUGERIDOS\n${hashtags.join(' ')}\n\nIDEAS PARA HACERLO TUYO\n- Explica el tema con tus propias palabras y ejemplos.\n- Añade una experiencia, dato o demostración original.\n- Cambia el orden, el enfoque y los recursos visuales; no copies el video original.\n- Comprueba que los datos sean correctos y que tengas permiso para reutilizar cualquier material ajeno.\n\nNOTA\nEstas sugerencias se basan en el texto que escribiste y en el dominio del enlace. La página no ha visto ni analizado automáticamente el contenido audiovisual.`;
- document.getElementById('refVideoDraft').value=draft;
- out.style.display='block';out.textContent=notes?'Kit generado usando las notas o transcripción que proporcionaste. Puedes editar todo antes de copiar.':'Kit inicial generado. Para sugerencias realmente relacionadas con el contenido, pega también la transcripción, descripción o un resumen del video.';
- document.getElementById('refVideoEditable').style.display='block';
+function notify(msg){
+$("toast").textContent=msg;
+$("toast").style.display="block";
+clearTimeout(window.clToast);
+window.clToast=setTimeout(()=>$("toast").style.display="none",2400);
 }
-function copyReferenceDraft(){const el=document.getElementById('refVideoDraft');el.select();el.setSelectionRange(0,el.value.length);if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(()=>alert('Kit copiado.')).catch(()=>alert('Selecciona el texto y cópialo manualmente.'));}else{try{document.execCommand('copy');alert('Kit copiado.');}catch(e){alert('Selecciona el texto y cópialo manualmente.');}}}
-function downloadReferenceDraft(){const blob=new Blob([document.getElementById('refVideoDraft').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kit-de-publicacion-crealisto.txt';a.click();URL.revokeObjectURL(a.href);}
-<!-- INICIO ESTUDIO DE CREACIÓN CREALISTO -->
-<section id="creaStudio" class="cl-studio">
-  <style>
-    .cl-studio {
-      margin: 28px auto;
-      padding: 22px;
-      max-width: 1100px;
-      border: 1px solid #5364ff55;
-      border-radius: 22px;
-      background: linear-gradient(145deg,#11152b,#17102a);
-      color: #f5f6ff;
-      font-family: inherit;
-    }
-    .cl-studio h2 {
-      font-size: clamp(24px,4vw,36px);
-      margin: 0 0 8px;
-    }
-    .cl-studio p {
-      color: #c4c8e8;
-      line-height: 1.55;
-    }
-    .cl-studio .cl-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 13px;
-      margin: 16px 0;
-    }
-    .cl-studio label {
-      display: block;
-      font-weight: 600;
-      font-size: 13px;
-      color: #dfe2ff;
-    }
-    .cl-studio input,
-    .cl-studio select,
-    .cl-studio textarea {
-      box-sizing: border-box;
-      width: 100%;
-      margin-top: 7px;
-      padding: 12px;
-      border-radius: 11px;
-      border: 1px solid #6570a9;
-      background: #0d1020;
-      color: white;
-      font: inherit;
-    }
-    .cl-studio textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-    .cl-studio button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 17px;
-      background: #7774ff;
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-      margin: 5px 7px 5px 0;
-    }
-    .cl-studio button.secondary {
-      background: #303858;
-    }
-    .cl-studio #clOutput {
-      white-space: pre-wrap;
-      background: #090d19;
-      border: 1px solid #454d7a;
-      border-radius: 14px;
-      padding: 16px;
-      min-height: 150px;
-      line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
-    .cl-studio .cl-note {
-      font-size: 12px;
-      color: #aeb5da;
-    }
-    .cl-studio .cl-preview {
-      max-width: 100%;
-      max-height: 230px;
-      display: block;
-      margin-top: 10px;
-      border-radius: 12px;
-    }
-  </style>
 
-  <h2>🎬 Estudio de creación de videos</h2>
+function navigate(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+window.scrollTo({top:0,behavior:"smooth"});
+if(page==="projects")renderProjects();
+}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 
-  <p>
-    Convierte una idea o referencia en un proyecto audiovisual
-    organizado por escenas, con movimiento, voz, música y publicación.
-  </p>
+function makeCard(t){
+return `<article class="template-card">
+<div class="preview">
+<img src="${t.image}" alt="${t.title}" loading="lazy">
+<div class="play">▶</div>
+<div class="duration">${t.duration}</div>
+</div>
+<div class="card-info">
+<div class="card-title">${t.icon} ${t.title}</div>
+<p class="card-desc">${t.desc}</p>
+<button class="use" data-use="${t.title}">Usar esta plantilla →</button>
+</div></article>`;
+}
+function renderCards(list,target){
+$(target).innerHTML=list.map(makeCard).join("");
+$(target).querySelectorAll("[data-use]").forEach(b=>b.addEventListener("click",()=>useTemplate(b.dataset.use)));
+}
+renderCards(templates,"homeCards");
+renderCards(templates,"templateCards");
 
-  <div class="cl-grid">
-    <label>¿Qué quieres crear?
-      <select id="clMode">
-        <option>Texto a video</option>
-        <option>Foto a video</option>
-        <option>Video de referencia</option>
-        <option>Idea desde un enlace</option>
-      </select>
-    </label>
+const categories=["Todas","Cine","Productos","Retratos","Viajes","Fantasía","Comida"];
+$("filters").innerHTML=categories.map(c=>`<button class="secondary" data-filter="${c}">${c}</button>`).join("");
+$("filters").querySelectorAll("[data-filter]").forEach(b=>{
+b.onclick=()=>{
+const c=b.dataset.filter;
+renderCards(c==="Todas"?templates:templates.filter(t=>t.category===c),"templateCards");
+};
+});
 
-    <label>Duración
-      <select id="clDuration">
-        <option>15 segundos</option>
-        <option selected>30 segundos</option>
-        <option>45 segundos</option>
-        <option>60 segundos</option>
-      </select>
-    </label>
+function useTemplate(name){
+const t=templates.find(x=>x.title===name);
+$("projectName").value="Proyecto "+t.title;
+$("projectType").value="Video promocional";
+$("projectIdea").value=t.title+": "+t.desc+". Crear una escena visual atractiva, con movimiento de cámara, iluminación profesional y formato vertical 9:16.";
+navigate("studio");
+notify("Plantilla seleccionada: "+name);
+}
 
-    <label>Número de escenas
-      <select id="clScenes">
-        <option>3</option>
-        <option selected>4</option>
-        <option>5</option>
-        <option>6</option>
-      </select>
-    </label>
+function getProjects(){
+try{return JSON.parse(localStorage.getItem("crealisto_projects")||"[]")}
+catch(e){return []}
+}
+function saveProjects(p){
+localStorage.setItem("crealisto_projects",JSON.stringify(p));
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
 
-    <label>Plataforma
-      <select id="clPlatform">
-        <option>YouTube Shorts</option>
-        <option>TikTok</option>
-        <option>Instagram Reels</option>
-        <option>Varias plataformas</option>
-      </select>
-    </label>
-  </div>
+$("saveProject").onclick=()=>{
+const name=$("projectName").value.trim();
+const idea=$("projectIdea").value.trim();
+if(!name||!idea){notify("Escribe un nombre y una descripción.");return}
+const projects=getProjects();
+const editing=$("saveProject").dataset.editing;
+if(editing){
+const p=projects.find(x=>String(x.id)===editing);
+if(p){p.name=name;p.idea=idea;p.type=$("projectType").value}
+delete $("saveProject").dataset.editing;
+$("saveProject").textContent="Guardar proyecto";
+}else{
+projects.unshift({id:Date.now(),name,idea,type:$("projectType").value,date:new Date().toLocaleString()});
+}
+saveProjects(projects);
+notify("Proyecto guardado correctamente.");
+navigate("projects");
+};
 
-  <div class="cl-grid">
-    <label>Idea o descripción
-      <textarea id="clIdea"
-        placeholder="Describe qué sucede en el video, quién aparece y qué quieres transmitir..."></textarea>
-    </label>
+$("clearStudio").onclick=()=>{
+$("projectName").value="";
+$("projectIdea").value="";
+$("projectType").selectedIndex=0;
+delete $("saveProject").dataset.editing;
+$("saveProject").textContent="Guardar proyecto";
+notify("Formulario limpio.");
+};
 
-    <label>Estilo visual
-      <textarea id="clStyle"
-        placeholder="Ej.: animación 3D, cinematográfico, comedia, colores vivos..."></textarea>
-    </label>
-  </div>
+function renderProjects(){
+const q=$("projectSearch").value.toLowerCase();
+const list=getProjects().filter(p=>(p.name+" "+p.idea+" "+p.type).toLowerCase().includes(q));
+$("projectList").innerHTML=list.length?list.map(p=>`
+<div class="project">
+<b>${escapeHTML(p.name)}</b>
+<p>${escapeHTML(p.idea)}</p>
+<small>${escapeHTML(p.type)} · ${escapeHTML(p.date)}</small>
+<div class="action-row">
+<button class="secondary" data-edit="${p.id}">Abrir / Editar</button>
+<button class="danger" data-delete="${p.id}">Eliminar</button>
+</div>
+</div>`).join(""):"<p style='color:#bdc8e8'>Todavía no tienes proyectos guardados.</p>";
 
-  <div class="cl-grid">
-    <label>Voz y diálogo
-      <select id="clVoice">
-        <option>Español latino, voz natural</option>
-        <option>Español latino, voz energética</option>
-        <option>Español latino, voz misteriosa</option>
-        <option>Sin diálogo, solo música y efectos</option>
-      </select>
-    </label>
+$("projectList").querySelectorAll("[data-edit]").forEach(b=>{
+b.onclick=()=>{
+const p=getProjects().find(x=>String(x.id)===b.dataset.edit);
+if(!p)return;
+$("projectName").value=p.name;
+$("projectIdea").value=p.idea;
+$("projectType").value=p.type;
+$("saveProject").dataset.editing=p.id;
+$("saveProject").textContent="Guardar cambios";
+navigate("studio");
+};
+});
+$("projectList").querySelectorAll("[data-delete]").forEach(b=>{
+b.onclick=()=>{
+if(confirm("¿Quieres eliminar este proyecto?")){
+saveProjects(getProjects().filter(p=>String(p.id)!==b.dataset.delete));
+renderProjects();
+notify("Proyecto eliminado.");
+}
+};
+});
+}
+$("projectSearch").addEventListener("input",renderProjects);
 
-    <label>Archivo de referencia
-      <input id="clFile" type="file" accept="image/*,video/*">
-      <img id="clImagePreview" class="cl-preview" hidden>
-      <video id="clVideoPreview" class="cl-preview" controls hidden></video>
-    </label>
-  </div>
-
-  <label>Detalles adicionales
-    <textarea id="clExtra"
-      placeholder="Personajes que deben mantenerse iguales, movimientos, ambiente, restricciones..."></textarea>
-  </label>
-
-  <button id="clGenerate">Crear proyecto por escenas</button>
-  <button class="secondary" id="clCopy">Copiar proyecto</button>
-  <button class="secondary" id="clDownload">Descargar proyecto .txt</button>
-
-  <p class="cl-note">
-    Esta versión organiza guiones y prompts y permite previsualizar
-    referencias localmente. Todavía no renderiza MP4 ni analiza
-    automáticamente enlaces. Para eso necesitamos conectar un
-    servicio de inteligencia artificial y un backend.
-  </p>
-
-  <h3>Tu proyecto</h3>
-  <div id="clOutput" aria-live="polite">
-    Aquí aparecerá tu proyecto audiovisual, organizado escena por escena.
-  </div>
-</section>
-
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  let output = '';
-
-  const file = $('clFile');
-
-  file.addEventListener('change', () => {
-    const f = file.files && file.files[0];
-
-    $('clImagePreview').hidden = true;
-    $('clVideoPreview').hidden = true;
-
-    if (!f) return;
-
-    const url = URL.createObjectURL(f);
-
-    if (f.type.startsWith('image/')) {
-      $('clImagePreview').src = url;
-      $('clImagePreview').hidden = false;
-    } else if (f.type.startsWith('video/')) {
-      $('clVideoPreview').src = url;
-      $('clVideoPreview').hidden = false;
-    }
-  });
-
-  $('clGenerate').addEventListener('click', () => {
-    const idea = $('clIdea').value.trim();
-
-    if (!idea) {
-      $('clIdea').focus();
-      $('clOutput').textContent =
-        'Escribe primero la idea del video para crear el proyecto.';
-      return;
-    }
-
-    const n = Number($('clScenes').value);
-    const duration = $('clDuration').value;
-    const platform = $('clPlatform').value;
-    const mode = $('clMode').value;
-    const style = $('clStyle').value ||
-      'Estilo cinematográfico atractivo y coherente';
-    const voice = $('clVoice').value;
-    const extra = $('clExtra').value;
-
-    let project =
-      'PROYECTO CREALISTO\n' +
-      'Modo: ' + mode + '\n' +
-      'Duración: ' + duration + '\n' +
-      'Formato: vertical 9:16\n' +
-      'Destino: ' + platform + '\n' +
-      'Idea: ' + idea + '\n' +
-      'Estilo: ' + style + '\n' +
-      'Voz: ' + voice + '\n' +
-      'Detalles: ' + extra + '\n\n';
-
-    for (let i = 1; i <= n; i++) {
-      project +=
-        'ESCENA ' + i + '\n' +
-
-        'PROMPT DE IMAGEN:\n' +
-        'Ilustra la escena ' + i + ' de esta historia: ' +
-        idea + '. Mantén continuidad de personajes, vestuario, ' +
-        'colores y entorno. Estilo: ' + style +
-        '. Composición vertical 9:16, imagen detallada y cinematográfica.\n\n' +
-
-        'PROMPT DE VIDEO Y MOVIMIENTO:\n' +
-        'Anima esta escena con movimiento natural y fluido. ' +
-        'Incluye desplazamiento de cámara suave, acciones claras ' +
-        'del personaje, gestos y movimiento ambiental; evita poses ' +
-        'estáticas. Mantén identidad y continuidad visual.\n\n' +
-
-        'VOZ Y DIÁLOGO:\n' +
-        voice + '. Escribe una intervención breve y natural ' +
-        'que haga avanzar la historia en esta escena; sincroniza ' +
-        'labios si hay personaje hablando.\n\n' +
-
-        'SUBTÍTULOS:\n' +
-        'Subtítulos en español, sincronizados y legibles.\n\n' +
-
-        'MÚSICA Y EFECTOS:\n' +
-        'Música acorde al tono, efectos puntuales sincronizados ' +
-        'con las acciones y ambiente sonoro coherente.\n\n' +
-
-        'EDICIÓN:\n' +
-        'Transición dinámica y continuidad con la escena siguiente.\n\n';
-    }
-
-    project +=
-      'CIERRE Y PUBLICACIÓN\n' +
-      'Crea un final satisfactorio y, si encaja, una transición ' +
-      'que conecte con el inicio para favorecer la repetición.\n' +
-      'Título: ' + idea.slice(0, 75) + '\n' +
-      'Descripción: Video creado con CreaListo.\n' +
-      'Hashtags: #CreaListo #Shorts #Videos #CreacionDeContenido';
-
-    output = project;
-    $('clOutput').textContent = project;
-  });
-
-  $('clCopy').addEventListener('click', async () => {
-    if (!output) {
-      $('clOutput').textContent = 'Primero crea un proyecto.';
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(output);
-      $('clCopy').textContent = '¡Copiado!';
-      setTimeout(() => {
-        $('clCopy').textContent = 'Copiar proyecto';
-      }, 1800);
-    } catch (e) {
-      $('clOutput').textContent = output +
-        '\n\nNo se pudo copiar automáticamente. Selecciona el texto y cópialo.';
-    }
-  });
-
-  $('clDownload').addEventListener('click', () => {
-    if (!output) {
-      $('clOutput').textContent = 'Primero crea un proyecto.';
-      return;
-    }
-
-    const a = document.createElement('a');
-    const url = URL.createObjectURL(
-      new Blob([output], { type: 'text/plain;charset=utf-8' })
-    );
-
-    a.href = url;
-    a.download = 'proyecto-crealisto.txt';
-    a.click();
-
-    URL.revokeObjectURL(url);
-  });
-})();
+$("saveSettings").onclick=()=>{
+localStorage.setItem("crealisto_language",$("language").value);
+localStorage.setItem("crealisto_appearance",$("appearance").value);
+document.body.style.background=$("appearance").value==="deep"?"#030411":"";
+notify("Configuración guardada.");
+};
+$("language").value=localStorage.getItem("crealisto_language")||"es";
+$("appearance").value=localStorage.getItem("crealisto_appearance")||"dark";
 </script>
-</section>
 </body>
 </html>
-
