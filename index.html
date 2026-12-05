@@ -53,6 +53,264 @@ button:disabled{opacity:.58;cursor:not-allowed}
 .faq-list summary{cursor:pointer;font-weight:800;color:var(--text)}
 .faq-list p{color:var(--muted);margin:9px 0 0}
 
+
+/* NUEVA IDENTIDAD VISUAL CREALISTO */
+:root {
+  --bg: #070b20;
+  --panel: #111a3b;
+  --line: #4652a0;
+  --accent: #a72cff;
+  --cyan: #08c8ff;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 55% -10%, #34206f 0, transparent 42%),
+    radial-gradient(ellipse at 100% 45%, #071d55 0, transparent 42%),
+    #05091c;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  max-width: 1600px;
+  margin: auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px 14px;
+  background: linear-gradient(180deg, #090d28, #080d22);
+  border-right: 1px solid #333d83;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 20;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 4px 28px;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #b622ff, #08d4ff);
+  font-size: 25px;
+  color: white;
+}
+
+.logo-name {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.logo-name span {
+  color: #25d8ff;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: #aab6df;
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 11px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: #dbe2ff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.side-link:hover,
+.side-link.active {
+  background: linear-gradient(100deg, #6524d7, #182e78);
+  border-color: #7e75ff;
+  color: white;
+}
+
+.side-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.app-main {
+  min-width: 0;
+  padding: 0 25px 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 17px 0;
+  gap: 14px;
+}
+
+.creator-chip {
+  border: 1px solid #4254a0;
+  background: #0b1538;
+  border-radius: 13px;
+  padding: 8px 14px;
+  color: #cbd8ff;
+  font-size: 12px;
+}
+
+.creator-chip strong {
+  color: #ffda4e;
+}
+
+.hero {
+  max-width: none;
+  text-align: center;
+  padding: 35px 10px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+}
+
+.hero h1 em {
+  background: linear-gradient(90deg, #d58aff, #46dcff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin: 0 auto;
+  max-width: 740px;
+  color: #c1c9e8;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.template-section {
+  margin: 10px 0 35px;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.template-card {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #5966bc;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #17234b, #0b1430);
+  box-shadow: 0 12px 32px #0007;
+  transition: transform .22s, border-color .22s;
+}
+
+.template-card:hover {
+  transform: translateY(-4px);
+  border-color: #a88bff;
+}
+
+.template-visual {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  background: #111a39;
+}
+
+.template-visual video,
+.template-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.template-info {
+  padding: 13px 15px 15px;
+}
+
+.template-info h3 {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.template-info p {
+  font-size: 12px;
+  color: #c0c9e8;
+  margin: 0 0 12px;
+}
+
+.template-info button {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .template-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    padding: 9px;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid #333d83;
+  }
+
+  .logo-row {
+    display: none;
+  }
+
+  .side-link {
+    white-space: nowrap;
+    padding: 9px 11px;
+  }
+
+  .app-main {
+    padding: 0 12px 24px;
+  }
+
+  .template-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .template-visual {
+    height: 205px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-card {
+    transition: none;
+  }
+}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large"/>
