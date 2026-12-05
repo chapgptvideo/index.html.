@@ -251,8 +251,6 @@ function analyzeReferenceVideo(){
 }
 function copyReferenceDraft(){const el=document.getElementById('refVideoDraft');el.select();el.setSelectionRange(0,el.value.length);if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(()=>alert('Kit copiado.')).catch(()=>alert('Selecciona el texto y cópialo manualmente.'));}else{try{document.execCommand('copy');alert('Kit copiado.');}catch(e){alert('Selecciona el texto y cópialo manualmente.');}}}
 function downloadReferenceDraft(){const blob=new Blob([document.getElementById('refVideoDraft').value],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kit-de-publicacion-crealisto.txt';a.click();URL.revokeObjectURL(a.href);}
-
-</script></body></html>
 <!-- INICIO ESTUDIO DE CREACIÓN CREALISTO -->
 <section id="creaStudio" class="cl-studio">
   <style>
