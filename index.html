@@ -463,6 +463,58 @@ function loadSettings(){
 renderTemplateLibrary();
 renderProjects();
 loadSettings();
+// Ejemplo de función en tu frontend para generar el video paso a paso
+async function generarVideoCreaListo(promptTexto, urlImagenOpcional = null) {
+  const WORKER_URL = "https://tu-worker.tu-subdominio.workers.dev"; // Reemplaza con tu URL de Cloudflare
+
+  try {
+    // 1. Iniciar la tarea de generación
+    const res = await fetch(`${WORKER_URL}/api/generate-video`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt: promptTexto,
+        imageUrl: urlImagenOpcional
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Falla al iniciar generación");
+
+    const requestId = data.request_id;
+    console.log("Video encolado con ID:", requestId);
+
+    // 2. Polling (Consultar estado cada 4 segundos hasta que esté completado)
+    let videoUrl = null;
+    while (!videoUrl) {
+      await new Promise(resolve => setTimeout(resolve, 4000)); // Esperar 4s
+
+      const checkRes = await fetch(`${WORKER_URL}/api/check-video`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requestId })
+      });
+
+      const checkData = await checkRes.json();
+      console.log("Estado actual:", checkData.status);
+
+      if (checkData.status === "COMPLETED") {
+        // Extraer la URL del MP4 devuelta por fal.ai (ej. formato .video.url)
+        videoUrl = checkData.response?.video?.url || checkData.video?.url;
+        break;
+      } else if (checkData.status === "FAILED") {
+        throw new Error("La generación del video falló en los servidores de fal.ai");
+      }
+    }
+
+    console.log("¡Video MP4 generado con éxito!", videoUrl);
+    return videoUrl;
+
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Hubo un error generando el video: " + error.message);
+  }
+}
 </script>
 </body>
 </html>
