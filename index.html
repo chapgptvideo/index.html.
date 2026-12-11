@@ -1,520 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08051d">
+<meta name="description" content="Crea imágenes y videos con inteligencia artificial en CreaListo.">
 <title>CreaListo - Tu estudio de creación con IA</title>
 <style>
-:root{
- --bg:#08051d;--panel:#10132e;--panel2:#171b3b;
- --purple:#a000ff;--blue:#00aaff;--cyan:#13d9ff;
- --white:#fff;--muted:#c4c8e8;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:
- radial-gradient(ellipse at 50% 0%,#24104d 0%,transparent 48%),
- radial-gradient(ellipse at 90% 65%,#071c51 0%,transparent 45%),
- #08051d;color:var(--white);
- font-family:Arial,Helvetica,sans-serif;min-height:100vh;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:flex;flex-direction:column}
-.header{
- display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;
- gap:15px;padding:20px 3.2%;border-bottom:1px solid #473080;
- background:linear-gradient(90deg,#17082eaa,#080c27dd,#10072caa);
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
- width:65px;height:65px;display:grid;place-items:center;
- font-size:48px;font-weight:bold;
- color:#fff;text-shadow:0 0 15px #00d9ff,0 0 25px #b000ff;
-}
-.brand-name{font-size:36px;font-weight:900;letter-spacing:-1px}
-.brand-sub{font-size:15px;color:#e0dcff;margin-top:3px}
-.headline{text-align:center}
-.headline h1{
- font-size:clamp(19px,2.7vw,36px);font-style:italic;margin:0 0 9px;
- background:linear-gradient(90deg,#fff,#8acbff,#00d9ff);
- color:transparent;background-clip:text;
-}
-.headline p{margin:0;font-size:clamp(12px,1.5vw,20px);font-style:italic}
-.credit{
- justify-self:end;display:flex;align-items:center;gap:12px;
- border:1px solid #5274d9;border-radius:20px;padding:12px 16px;
- background:#080d24;box-shadow:0 0 15px #1659aa55;
-}
-.crown{font-size:35px}
-.credit small{display:block;color:#ddd}
-.credit strong{color:#ffda34;font-size:14px}
-.workspace{display:flex;flex:1;min-height:0}
-.sidebar{
- width:188px;flex-shrink:0;padding:22px 12px;
- border-right:1px solid #3b2a70;background:#080a22d9;
-}
-.nav button{
- width:100%;display:flex;align-items:center;gap:13px;
- text-align:left;padding:15px 12px;margin:5px 0;
- color:#e5e8ff;background:transparent;border:1px solid transparent;
- border-radius:16px;font-size:16px;line-height:1.3;
-}
-.nav button:hover,.nav button.active{
- background:linear-gradient(100deg,#2413d8,#8c00e9);
- border-color:#9b7aff;box-shadow:0 0 18px #8000ff99;
-}
-.nav-icon{font-size:23px;width:28px;text-align:center}
-.main{flex:1;min-width:0;padding:18px 20px 20px}
-.page{display:none;animation:fade .25s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
-.cards{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:22px;
-}
-.template{
- border:1px solid #8864dc;border-radius:22px;overflow:hidden;
- background:linear-gradient(145deg,#1c2146,#10132c);
- box-shadow:0 0 13px #6817d955,0 9px 25px #0008;
-}
-.photo{
- height:clamp(150px,16vw,235px);position:relative;overflow:hidden;
- background:#171d42;
-}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.play{
- position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- width:66px;height:66px;border-radius:50%;border:2px solid #ffffffbb;
- background:#070a20b9;color:white;font-size:30px;
- display:grid;place-items:center;padding-left:5px;
- box-shadow:0 0 18px #00aaff88;
-}
-.duration{
- position:absolute;right:12px;bottom:10px;padding:6px 11px;
- border-radius:14px;background:#050817dd;font-weight:bold;
-}
-.template-info{padding:12px 15px 14px}
-.template-title{font-size:22px;font-weight:bold;margin-bottom:5px}
-.template-desc{font-size:15px;color:#d1d4ed;min-height:23px}
-.use{
- display:block;width:75%;margin:12px auto 0;padding:11px 9px;
- border:0;border-radius:15px;color:white;font-weight:bold;font-size:16px;
- background:linear-gradient(100deg,#ae00ed,#008ff2);
- box-shadow:0 0 15px #6700e877;
-}
-.use:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.bottom{
- display:flex;align-items:center;justify-content:space-around;gap:10px;
- margin:17px 0 0;padding:16px 12px;border:1px solid #6338c9;
- border-radius:35px;background:linear-gradient(100deg,#11184c,#071b4c);
- box-shadow:0 0 17px #6300e955;
-}
-.benefit{font-size:15px;white-space:nowrap}
-.benefit b{font-size:22px;margin-right:7px}
-.store{
- border:1px solid #ffdc56;border-radius:25px;padding:12px 19px;
- color:#151126;background:linear-gradient(110deg,#ff9a39,#ffe96b);
- font-weight:bold;box-shadow:0 0 18px #ffcf5488;text-align:center;
-}
-.store span{font-size:25px;vertical-align:middle;margin-right:7px}
-.section-title{font-size:34px;margin:12px 0}
-.section-intro{color:var(--muted);line-height:1.6}
-.panel{
- border:1px solid #6346b5;border-radius:20px;padding:22px;
- background:linear-gradient(145deg,#171b3c,#0d1029);
- box-shadow:0 0 16px #5c1caa33;margin:20px 0;
-}
-.field{
- display:block;width:100%;margin:8px 0 17px;padding:13px;
- color:white;background:#080e27;border:1px solid #4a4d87;
- border-radius:12px;outline:none;
-}
-textarea.field{min-height:110px;resize:vertical}
-label{font-weight:bold}
-.action{
- border:0;border-radius:13px;padding:13px 20px;
- color:white;font-weight:bold;background:linear-gradient(100deg,#a000ed,#008ff2);
-}
-.action.secondary{background:#22294c;border:1px solid #555d99}
-.action.danger{background:#6b2444}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.preview{
- display:block;max-width:100%;max-height:350px;margin:12px auto;
- border-radius:15px;border:1px solid #6668;
-}
-.result{white-space:pre-wrap;line-height:1.7;color:#e6eaff}
-.project{padding:15px 0;border-bottom:1px solid #34365e}
-.project h3{margin:0 0 7px}
-.hidden{display:none!important}
-footer{color:#aeb5dc;text-align:center;padding:18px;font-size:12px}
-@media(max-width:1000px){
- .header{grid-template-columns:1fr 1.5fr}
- .credit{display:none}
- .sidebar{width:165px}
- .cards{gap:13px}
- .template-title{font-size:18px}
- .template-desc{font-size:13px}
- .use{width:90%;font-size:14px}
- .benefit{font-size:12px}
-}
-@media(max-width:680px){
- .header{grid-template-columns:1fr;padding:12px;text-align:center}
- .brand{justify-content:center}
- .brand-name{font-size:29px}
- .logo{font-size:39px;width:45px;height:45px}
- .headline{grid-row:2}
- .workspace{display:block}
- .sidebar{width:100%;padding:8px;border-right:0;border-bottom:1px solid #473080}
- .nav{display:flex;overflow-x:auto;gap:5px}
- .nav button{width:auto;min-width:max-content;margin:0;padding:10px;font-size:13px}
- .nav-icon{font-size:18px;width:auto}
- .main{padding:13px}
- .cards{grid-template-columns:1fr;gap:17px}
- .photo{height:220px}
- .template-title{font-size:21px}
- .template-desc{font-size:14px}
- .bottom{flex-wrap:wrap;border-radius:20px}
- .benefit{width:45%;text-align:center}
- .store{width:100%}
- .two{grid-template-columns:1fr}
- .section-title{font-size:28px}
-}
+:root{--bg:#08051d;--panel:#10132e;--panel2:#171b3b;--purple:#a000ff;--blue:#00aaff;--cyan:#13d9ff;--white:#fff;--muted:#c4c8e8;--line:#59419b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#24104d 0%,transparent 48%),radial-gradient(ellipse at 90% 65%,#071c51 0%,transparent 45%),#08051d;color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex;flex-direction:column}.header{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:15px;padding:18px 3.2%;border-bottom:1px solid #473080;background:linear-gradient(90deg,#17082eaa,#080c27dd,#10072caa)}.brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;display:grid;place-items:center;font-size:43px;font-weight:bold;color:#fff;text-shadow:0 0 15px #00d9ff,0 0 25px #b000ff}.brand-name{font-size:34px;font-weight:900;letter-spacing:-1px}.brand-sub{font-size:14px;color:#e0dcff;margin-top:3px}.headline{text-align:center}.headline h1{font-size:clamp(19px,2.7vw,36px);font-style:italic;margin:0 0 9px;background:linear-gradient(90deg,#fff,#8acbff,#00d9ff);color:transparent;background-clip:text}.headline p{margin:0;font-size:clamp(12px,1.5vw,18px);font-style:italic}.credit{justify-self:end;display:flex;align-items:center;gap:12px;border:1px solid #5274d9;border-radius:20px;padding:10px 14px;background:#080d24;box-shadow:0 0 15px #1659aa55}.crown{font-size:32px}.credit small{display:block;color:#ddd}.credit strong{color:#ffda34;font-size:14px}.workspace{display:flex;flex:1;min-height:0}.sidebar{width:190px;flex-shrink:0;padding:20px 11px;border-right:1px solid #3b2a70;background:#080a22d9}.nav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 11px;margin:5px 0;color:#e5e8ff;background:transparent;border:1px solid transparent;border-radius:14px;font-size:15px;line-height:1.3}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#2413d8,#8c00e9);border-color:#9b7aff;box-shadow:0 0 18px #8000ff66}.nav-icon{font-size:21px;width:26px;text-align:center}.main{flex:1;min-width:0;padding:18px 20px 24px}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}.template{border:1px solid #8864dc;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#1c2146,#10132c);box-shadow:0 0 13px #6817d955,0 9px 25px #0008}.photo{height:clamp(145px,16vw,220px);position:relative;overflow:hidden;background:#171d42}.photo img{width:100%;height:100%;object-fit:cover;display:block}.template-info{padding:12px 14px 14px}.template-title{font-size:20px;font-weight:bold;margin-bottom:5px}.template-desc{font-size:14px;color:#d1d4ed;min-height:22px}.use{display:block;width:85%;margin:12px auto 0;padding:11px 9px;border:0;border-radius:13px;color:white;font-weight:bold;font-size:15px;background:linear-gradient(100deg,#ae00ed,#008ff2);box-shadow:0 0 15px #6700e877}.bottom{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:17px 0 0;padding:15px 12px;border:1px solid #6338c9;border-radius:25px;background:linear-gradient(100deg,#11184c,#071b4c);box-shadow:0 0 17px #6300e955}.benefit{font-size:14px}.benefit b{font-size:20px;margin-right:7px}.store{border:1px solid #ffdc56;border-radius:20px;padding:10px 16px;color:#151126;background:linear-gradient(110deg,#ff9a39,#ffe96b);font-weight:bold;text-align:center}.section-title{font-size:32px;margin:10px 0}.section-intro{color:var(--muted);line-height:1.6}.panel{border:1px solid #6346b5;border-radius:19px;padding:20px;background:linear-gradient(145deg,#171b3c,#0d1029);box-shadow:0 0 16px #5c1caa33;margin:18px 0}.field{display:block;width:100%;margin:8px 0 16px;padding:13px;color:white;background:#080e27;border:1px solid #4a4d87;border-radius:11px;outline:none}.field:focus{border-color:#00cfff;box-shadow:0 0 0 2px #00cfff33}textarea.field{min-height:115px;resize:vertical}label{font-weight:bold}.action{border:0;border-radius:12px;padding:12px 18px;color:white;font-weight:bold;background:linear-gradient(100deg,#a000ed,#008ff2);margin:4px 5px 4px 0}.action.secondary{background:#22294c;border:1px solid #555d99}.action.danger{background:#6b2444}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.preview{display:block;max-width:100%;max-height:340px;margin:12px auto;border-radius:14px;border:1px solid #6668}.result{white-space:pre-wrap;line-height:1.6;color:#e6eaff}.status{padding:12px;border:1px solid #3c79bb;border-radius:12px;background:#071b36;color:#bdeaff;margin:14px 0;white-space:pre-wrap}.status.error{border-color:#b94c74;background:#351326;color:#ffd5e1}.status.success{border-color:#3a9c75;background:#0b2b25;color:#c6ffe9}.hidden{display:none!important}.project{padding:15px 0;border-bottom:1px solid #34365e}.project h3{margin:8px 0}.project img{width:100%;max-width:220px;border-radius:12px}.hint{font-size:13px;color:#bfc7e8;line-height:1.5}.download{display:inline-block;color:#9eeaff;margin:10px 0}footer{color:#aeb5dc;text-align:center;padding:16px;font-size:12px}
+@media(max-width:950px){.header{grid-template-columns:1fr 1.5fr}.credit{display:none}.sidebar{width:165px}.cards{gap:12px}.template-title{font-size:17px}}
+@media(max-width:650px){.header{grid-template-columns:1fr;padding:12px;text-align:center}.brand{justify-content:center}.brand-name{font-size:29px}.logo{font-size:38px;width:44px;height:44px}.headline{grid-row:2}.workspace{display:block}.sidebar{width:100%;padding:7px;border-right:0;border-bottom:1px solid #473080}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{width:auto;min-width:max-content;margin:0;padding:9px;font-size:12px}.nav-icon{font-size:17px;width:auto}.main{padding:12px}.cards{grid-template-columns:1fr;gap:15px}.photo{height:205px}.bottom{border-radius:18px}.benefit{width:45%;text-align:center;font-size:12px}.store{width:100%}.two,.three{grid-template-columns:1fr}.section-title{font-size:27px}.panel{padding:15px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="header">
- <div class="brand">
-  <div class="logo">▶</div>
-  <div><div class="brand-name">CreaListo</div>
-  <div class="brand-sub">Tu Estudio de Creación con IA</div></div>
- </div>
- <div class="headline">
-  <h1>Convierte tus ideas en videos increíbles</h1>
-  <p>Elige una plantilla, sube tu foto y deja que la IA haga la magia</p>
- </div>
- <div class="credit">
-  <div class="crown">👑</div>
-  <div><small>Creado por:</small><strong>Jhondeivi Vallejo</strong></div>
- </div>
-</header>
-
-<div class="workspace">
-<aside class="sidebar">
- <nav class="nav">
-  <button class="active" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</button>
-  <button data-page="estudio"><span class="nav-icon">⚙</span>Estudio<br>de Creación</button>
-  <button data-page="proyectos"><span class="nav-icon">📁</span>Mis Proyectos</button>
-  <button data-page="plantillas"><span class="nav-icon">▣</span>Plantillas</button>
-  <button data-page="configuracion"><span class="nav-icon">⚙</span>Configuración</button>
-  <button data-page="ayuda"><span class="nav-icon">❔</span>Ayuda</button>
- </nav>
-</aside>
-
+<header class="header"><div class="brand"><div class="logo">▶</div><div><div class="brand-name">CreaListo</div><div class="brand-sub">Tu Estudio de Creación con IA</div></div></div><div class="headline"><h1>Convierte tus ideas en videos increíbles</h1><p>Elige una plantilla, sube tu foto y deja que la IA haga la magia</p></div><div class="credit"><div class="crown">👑</div><div><small>Creado por:</small><strong>Jhondeivi Vallejo</strong></div></div></header>
+<div class="workspace"><aside class="sidebar"><nav class="nav"><button class="active" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</button><button data-page="estudio"><span class="nav-icon">⚙</span>Estudio de Creación</button><button data-page="proyectos"><span class="nav-icon">📁</span>Mis Proyectos</button><button data-page="plantillas"><span class="nav-icon">▣</span>Plantillas</button><button data-page="configuracion"><span class="nav-icon">⚙</span>Configuración</button><button data-page="ayuda"><span class="nav-icon">❔</span>Ayuda</button></nav></aside>
 <main class="main">
-<section class="page active" id="inicio">
- <div class="cards">
-  <article class="template">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1000" alt="Escena cinematográfica de ciencia ficción">
-    <button class="play" onclick="choose('Cinemática')">▶</button><span class="duration">0:05</span>
-   </div>
-   <div class="template-info"><div class="template-title">🎬 Cinemática</div><div class="template-desc">Acción, drama y efectos de película</div><button class="use" onclick="choose('Cinemática')">Usar esta plantilla →</button></div>
-  </article>
-  <article class="template">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1000" alt="Perfume de lujo">
-    <button class="play" onclick="choose('Productos')">▶</button><span class="duration">0:05</span>
-   </div>
-   <div class="template-info"><div class="template-title">💎 Productos</div><div class="template-desc">Anuncios y presentaciones premium</div><button class="use" onclick="choose('Productos')">Usar esta plantilla →</button></div>
-  </article>
-  <article class="template">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000" alt="Retrato de mujer">
-    <button class="play" onclick="choose('Retratos')">▶</button><span class="duration">0:05</span>
-   </div>
-   <div class="template-info"><div class="template-title">📷 Retratos</div><div class="template-desc">Belleza y emociones reales</div><button class="use" onclick="choose('Retratos')">Usar esta plantilla →</button></div>
-  </article>
-  <article class="template">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000" alt="Playa tropical">
-    <button class="play" onclick="choose('Viajes')">▶</button><span class="duration">0:05</span>
-   </div>
-   <div class="template-info"><div class="template-title">✈️ Viajes</div><div class="template-desc">Paisajes y aventuras</div><button class="use" onclick="choose('Viajes')">Usar esta plantilla →</button></div>
-  </article>
-  <article class="template">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000" alt="Castillo fantástico">
-    <button class="play" onclick="choose('Fantasía 3D')">▶</button><span class="duration">0:05</span>
-   </div>
-   <div class="template-info"><div class="template-title">🪄 Fantasía 3D</div><div class="template-desc">Mundos mágicos y épicos</div><button class="use" onclick="choose('Fantasía 3D')">Usar esta plantilla →</button></div>
-  </article>
-  <article class="template">
-   <div class="photo">
-    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000" alt="Hamburguesa gourmet">
-    <button class="play" onclick="choose('Comida')">▶</button><span class="duration">0:05</span>
-   </div>
-   <div class="template-info"><div class="template-title">🍴 Comida</div><div class="template-desc">Gastronomía en movimiento</div><button class="use" onclick="choose('Comida')">Usar esta plantilla →</button></div>
-  </article>
- </div>
-
- <div class="bottom">
-  <div class="benefit"><b>⚡</b>Rápido y Fácil</div>
-  <div class="benefit"><b>⭐</b>Resultados Profesionales</div>
-  <div class="benefit"><b>☁️</b>100% en la Nube</div>
-  <div class="benefit"><b>🚀</b>Listo para Android</div>
-  <div class="store"><span>▶</span>Próximamente en<br><strong>Google Play</strong></div>
- </div>
-</section>
-
-<section class="page" id="estudio">
- <h2 class="section-title">Estudio de Creación</h2>
- <p class="section-intro">Selecciona una plantilla, sube tu fotografía y prepara tu proyecto.</p>
- <div class="panel">
-  <label for="selectedTemplate">Plantilla seleccionada</label>
-  <select class="field" id="selectedTemplate">
-   <option>Cinemática</option><option>Productos</option><option>Retratos</option>
-   <option>Viajes</option><option>Fantasía 3D</option><option>Comida</option>
-  </select>
-  <label for="photoInput">Sube tu fotografía</label>
-  <input class="field" type="file" id="photoInput" accept="image/*">
-  <img id="photoPreview" class="preview hidden" alt="Vista previa de tu fotografía">
-  <label for="projectName">Nombre del proyecto</label>
-  <input class="field" id="projectName" placeholder="Mi nuevo video">
-  <label for="instructions">¿Cómo quieres que se vea el video?</label>
-  <textarea class="field" id="instructions" placeholder="Describe el movimiento, ambiente, estilo, efectos y resultado que deseas..."></textarea>
-  <button class="action" onclick="saveProject()">Guardar proyecto</button>
-  <p class="section-intro">La carga y vista previa de imágenes funcionan en esta versión. La generación de video MP4 con IA requiere conectar un servicio generador y su servidor; todavía no está activada.</p>
- </div>
-</section>
-
-<section class="page" id="proyectos">
- <h2 class="section-title">Mis Proyectos</h2>
- <p class="section-intro">Tus proyectos guardados en este dispositivo.</p>
- <div class="panel" id="projectList"></div>
-</section>
-
-<section class="page" id="plantillas">
- <h2 class="section-title">Biblioteca de Plantillas</h2>
- <p class="section-intro">Escoge un estilo para comenzar.</p>
- <div class="cards" id="templateList"></div>
-</section>
-
-<section class="page" id="configuracion">
- <h2 class="section-title">Configuración</h2>
- <div class="panel">
-  <label for="userName">Nombre del creador</label>
-  <input class="field" id="userName" value="Jhondeivi Vallejo">
-  <label for="format">Formato de video preferido</label>
-  <select class="field" id="format">
-   <option>Vertical 9:16</option><option>Horizontal 16:9</option><option>Cuadrado 1:1</option>
-  </select>
-  <label for="quality">Calidad deseada</label>
-  <select class="field" id="quality">
-   <option>1080p</option><option>720p</option><option>4K</option>
-  </select>
-  <button class="action" onclick="saveSettings()">Guardar configuración</button>
-  <p id="settingsMessage"></p>
- </div>
-</section>
-
-<section class="page" id="ayuda">
- <h2 class="section-title">Centro de Ayuda</h2>
- <div class="panel">
-  <h3>¿Cómo comienzo?</h3>
-  <p>En Inicio selecciona una de las seis plantillas y pulsa «Usar esta plantilla».</p>
-  <h3>¿Cómo añado una fotografía?</h3>
-  <p>Entra en Estudio de Creación, pulsa el selector de fotografía y elige una imagen de tu dispositivo.</p>
-  <h3>¿Dónde están mis proyectos?</h3>
-  <p>En Mis Proyectos encontrarás los proyectos guardados desde este navegador.</p>
-  <h3>¿Ya genera videos con IA?</h3>
-  <p>La interfaz permite seleccionar plantillas, cargar fotos y guardar proyectos. La generación real de MP4 requiere conectar un proveedor de inteligencia artificial.</p>
-  <h3>Créditos</h3>
-  <p>CreaListo — Creado por Jhondeivi Vallejo.</p>
- </div>
-</section>
-</main>
-</div>
-<footer>CreaListo · Tu Estudio de Creación con IA · © 2026</footer>
-</div>
-
+<section class="page active" id="inicio"><div class="cards">
+<article class="template"><div class="photo"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1000" alt="Escena futurista"></div><div class="template-info"><div class="template-title">🎬 Cinemática</div><div class="template-desc">Acción, drama y efectos de película</div><button class="use" onclick="choose('Cinemática')">Usar esta plantilla →</button></div></article>
+<article class="template"><div class="photo"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1000" alt="Producto premium"></div><div class="template-info"><div class="template-title">💎 Productos</div><div class="template-desc">Anuncios y presentaciones premium</div><button class="use" onclick="choose('Productos')">Usar esta plantilla →</button></div></article>
+<article class="template"><div class="photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000" alt="Retrato"></div><div class="template-info"><div class="template-title">📷 Retratos</div><div class="template-desc">Belleza y emociones reales</div><button class="use" onclick="choose('Retratos')">Usar esta plantilla →</button></div></article>
+<article class="template"><div class="photo"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000" alt="Playa tropical"></div><div class="template-info"><div class="template-title">✈️ Viajes</div><div class="template-desc">Paisajes y aventuras</div><button class="use" onclick="choose('Viajes')">Usar esta plantilla →</button></div></article>
+<article class="template"><div class="photo"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000" alt="Fantasía"></div><div class="template-info"><div class="template-title">🪄 Fantasía 3D</div><div class="template-desc">Mundos mágicos y épicos</div><button class="use" onclick="choose('Fantasía 3D')">Usar esta plantilla →</button></div></article>
+<article class="template"><div class="photo"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000" alt="Hamburguesa"></div><div class="template-info"><div class="template-title">🍴 Comida</div><div class="template-desc">Gastronomía en movimiento</div><button class="use" onclick="choose('Comida')">Usar esta plantilla →</button></div></article>
+</div><div class="bottom"><div class="benefit"><b>⚡</b>Rápido y fácil</div><div class="benefit"><b>⭐</b>Resultados creativos</div><div class="benefit"><b>☁️</b>En la nube</div><div class="benefit"><b>🚀</b>Listo para Android</div><div class="store">▶ Próximamente en<br>Google Play</div></div></section>
+<section class="page" id="estudio"><h2 class="section-title">Estudio de Creación</h2><p class="section-intro">Crea imágenes o videos con IA. Describe lo que quieres y elige el tipo de generación.</p>
+<div class="panel"><label for="mode">¿Qué deseas crear?</label><select class="field" id="mode"><option value="image">Texto a imagen</option><option value="video">Texto a video</option><option value="imageVideo">Imagen a video</option></select>
+<label for="selectedTemplate">Estilo / plantilla</label><select class="field" id="selectedTemplate"><option>Cinemática</option><option>Productos</option><option>Retratos</option><option>Viajes</option><option>Fantasía 3D</option><option>Comida</option></select>
+<div id="imageUploadWrap" class="hidden"><label for="photoInput">Sube la imagen que quieres animar</label><input class="field" type="file" id="photoInput" accept="image/png,image/jpeg,image/webp"><p class="hint">Imagen JPG, PNG o WEBP. Máximo 7 MB. La imagen se envía al Worker para cargarla de forma segura al servicio de generación.</p><img id="photoPreview" class="preview hidden" alt="Vista previa"></div>
+<label for="projectName">Nombre del proyecto</label><input class="field" id="projectName" maxlength="100" placeholder="Mi nuevo video"><label for="instructions">Describe tu idea</label><textarea class="field" id="instructions" maxlength="2000" placeholder="Describe el sujeto, la acción, el ambiente, el estilo visual, la cámara y la iluminación..."></textarea>
+<div id="videoOptions" class="two hidden"><div><label for="duration">Duración del video</label><select class="field" id="duration"><option value="5">5 segundos</option><option value="6">6 segundos</option><option value="8">8 segundos</option><option value="10">10 segundos</option></select></div><div><label for="resolution">Resolución</label><select class="field" id="resolution"><option value="768P">768P</option><option value="1080P">1080P</option></select></div><div><label for="aspectRatio">Formato</label><select class="field" id="aspectRatio"><option value="9:16">Vertical 9:16</option><option value="16:9">Horizontal 16:9</option><option value="1:1">Cuadrado 1:1</option></select></div></div>
+<div id="imageOptions"><label for="imageSize">Tamaño de imagen</label><select class="field" id="imageSize"><option value="portrait_16_9">Vertical 9:16</option><option value="landscape_16_9">Horizontal 16:9</option><option value="square_hd">Cuadrado</option><option value="portrait_4_3">Vertical 3:4</option><option value="landscape_4_3">Horizontal 4:3</option></select></div>
+<button class="action" id="generateButton" onclick="generate()">✨ Generar con IA</button><button class="action secondary" onclick="clearStudio()">Limpiar</button><div id="status" class="status hidden" role="status" aria-live="polite"></div><div id="output" class="hidden"></div>
+<p class="hint">La generación usa tu cuenta de fal.ai mediante el Worker. Puede consumir saldo de tu cuenta según el modelo y la duración elegidos. No compartas tu clave secreta.</p></div></section>
+<section class="page" id="proyectos"><h2 class="section-title">Mis Proyectos</h2><p class="section-intro">Historial guardado en este dispositivo. Los archivos generados pueden descargarse desde cada resultado.</p><div class="panel" id="projectList"></div></section>
+<section class="page" id="plantillas"><h2 class="section-title">Biblioteca de Plantillas</h2><p class="section-intro">Escoge un estilo para comenzar.</p><div class="cards" id="templateList"></div></section>
+<section class="page" id="configuracion"><h2 class="section-title">Configuración</h2><div class="panel"><label for="userName">Nombre del creador</label><input class="field" id="userName" value="Jhondeivi Vallejo"><label for="defaultFormat">Formato preferido</label><select class="field" id="defaultFormat"><option value="9:16">Vertical 9:16</option><option value="16:9">Horizontal 16:9</option><option value="1:1">Cuadrado 1:1</option></select><button class="action" onclick="saveSettings()">Guardar configuración</button><p id="settingsMessage" class="hint"></p></div></section>
+<section class="page" id="ayuda"><h2 class="section-title">Centro de Ayuda</h2><div class="panel"><h3>¿Cómo genero una imagen?</h3><p>Entra al Estudio, elige Texto a imagen, escribe tu descripción y pulsa Generar con IA.</p><h3>¿Cómo genero un video?</h3><p>Elige Texto a video o Imagen a video. Para animar una foto debes subirla primero.</p><h3>¿Dónde están mis proyectos?</h3><p>El historial básico se guarda en este navegador. Descarga tus resultados para conservar una copia.</p><h3>¿Dónde se guarda la clave?</h3><p>La clave FAL_KEY debe existir únicamente como secreto del Cloudflare Worker. Nunca la escribas aquí ni en GitHub.</p><h3>Créditos</h3><p>CreaListo — Creado por Jhondeivi Vallejo.</p></div></section>
+</main></div><footer>CreaListo · Tu Estudio de Creación con IA · © 2026</footer></div>
 <script>
-const pages=["inicio","estudio","proyectos","plantillas","configuracion","ayuda"];
-const names=["Cinemática","Productos","Retratos","Viajes","Fantasía 3D","Comida"];
-const descriptions=[
- "Acción, drama y efectos de película",
- "Anuncios y presentaciones premium",
- "Belleza y emociones reales",
- "Paisajes y aventuras",
- "Mundos mágicos y épicos",
- "Gastronomía en movimiento"
-];
-const pictures=[
- "https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1000",
- "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1000",
- "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000",
- "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000",
- "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000",
- "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000"
-];
-let selectedPhoto="";
-function go(page){
- if(!pages.includes(page))return;
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
- if(page==="proyectos")renderProjects();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-function choose(name){
- document.getElementById("selectedTemplate").value=name;
- document.getElementById("projectName").value="Proyecto "+name;
- go("estudio");
-}
-document.getElementById("photoInput").addEventListener("change",function(){
- const file=this.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){alert("Selecciona una imagen válida.");return;}
- const reader=new FileReader();
- reader.onload=e=>{
-  selectedPhoto=e.target.result;
-  const preview=document.getElementById("photoPreview");
-  preview.src=selectedPhoto;preview.classList.remove("hidden");
- };
- reader.readAsDataURL(file);
-});
-function getProjects(){
- try{return JSON.parse(localStorage.getItem("crealisto_projects")||"[]")}catch(e){return []}
-}
-function saveProject(){
- const title=document.getElementById("projectName").value.trim();
- if(!selectedPhoto){alert("Primero debes subir una fotografía.");return;}
- const project={
-  id:Date.now(),
-  name:title||"Proyecto sin nombre",
-  template:document.getElementById("selectedTemplate").value,
-  instructions:document.getElementById("instructions").value,
-  photo:selectedPhoto,
-  date:new Date().toLocaleString()
- };
- const projects=getProjects();
- projects.unshift(project);
- try{
-  localStorage.setItem("crealisto_projects",JSON.stringify(projects));
-  alert("Proyecto guardado correctamente.");
-  go("proyectos");
- }catch(e){
-  alert("La fotografía es demasiado grande para el almacenamiento del navegador. Prueba con una imagen más pequeña.");
- }
-}
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function renderProjects(){
- const list=document.getElementById("projectList"),projects=getProjects();
- if(!projects.length){list.innerHTML="<p>Todavía no has guardado proyectos.</p>";return;}
- list.innerHTML=projects.map(p=>`
-  <div class="project">
-   <img src="${p.photo}" style="width:100%;max-width:230px;border-radius:12px" alt="">
-   <h3>${escapeHTML(p.name)}</h3>
-   <p>${escapeHTML(p.template)} · ${escapeHTML(p.date)}</p>
-   <p>${escapeHTML(p.instructions||"Sin instrucciones adicionales")}</p>
-   <button class="action danger" onclick="deleteProject(${p.id})">Eliminar proyecto</button>
-  </div>`).join("");
-}
-function deleteProject(id){
- if(!confirm("¿Eliminar este proyecto?"))return;
- localStorage.setItem("crealisto_projects",JSON.stringify(getProjects().filter(p=>p.id!==id)));
- renderProjects();
-}
-function saveSettings(){
- const settings={
-  name:document.getElementById("userName").value,
-  format:document.getElementById("format").value,
-  quality:document.getElementById("quality").value
- };
- localStorage.setItem("crealisto_settings",JSON.stringify(settings));
- document.getElementById("settingsMessage").textContent="Configuración guardada correctamente.";
-}
-function renderTemplateLibrary(){
- const grid=document.getElementById("templateList");
- grid.innerHTML=names.map((name,i)=>`
- <article class="template">
-  <div class="photo"><img src="${pictures[i]}" alt="${name}"></div>
-  <div class="template-info">
-   <div class="template-title">${name}</div>
-   <div class="template-desc">${descriptions[i]}</div>
-   <button class="use" onclick="choose('${name}')">Usar esta plantilla →</button>
-  </div>
- </article>`).join("");
-}
-function loadSettings(){
- try{
-  const s=JSON.parse(localStorage.getItem("crealisto_settings")||"{}");
-  if(s.name)document.getElementById("userName").value=s.name;
-  if(s.format)document.getElementById("format").value=s.format;
-  if(s.quality)document.getElementById("quality").value=s.quality;
- }catch(e){}
-}
-renderTemplateLibrary();
-renderProjects();
-loadSettings();
-// Ejemplo de función en tu frontend para generar el video paso a paso
-async function generarVideoCreaListo(promptTexto, urlImagenOpcional = null) {
-  const WORKER_URL = "https://index-html.crealistoideasdigitales.workers.dev";
-
-  try {
-    // 1. Iniciar la tarea de generación
-    const res = await fetch(`${WORKER_URL}/api/generate-video`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        prompt: promptTexto,
-        imageUrl: urlImagenOpcional
-      })
-    });
-
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Falla al iniciar generación");
-
-    const requestId = data.request_id;
-    console.log("Video encolado con ID:", requestId);
-
-    // 2. Polling (Consultar estado cada 4 segundos hasta que esté completado)
-    let videoUrl = null;
-    while (!videoUrl) {
-      await new Promise(resolve => setTimeout(resolve, 4000)); // Esperar 4s
-
-      const checkRes = await fetch(`${WORKER_URL}/api/check-video`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ requestId })
-      });
-
-      const checkData = await checkRes.json();
-      console.log("Estado actual:", checkData.status);
-
-      if (checkData.status === "COMPLETED") {
-        // Extraer la URL del MP4 devuelta por fal.ai (ej. formato .video.url)
-        videoUrl = checkData.response?.video?.url || checkData.video?.url;
-        break;
-      } else if (checkData.status === "FAILED") {
-        throw new Error("La generación del video falló en los servidores de fal.ai");
-      }
-    }
-
-    console.log("¡Video MP4 generado con éxito!", videoUrl);
-    return videoUrl;
-
-  } catch (error) {
-    console.error("Error:", error);
-    alert("Hubo un error generando el video: " + error.message);
-  }
-}
-</script>
-</body>
-</html>
+'use strict';
+const API_BASE='https://index-html.crealistoideasdigitales.workers.dev';
+const pages=['inicio','estudio','proyectos','plantillas','configuracion','ayuda'];
+const names=['Cinemática','Productos','Retratos','Viajes','Fantasía 3D','Comida'];
+const descriptions=['Acción, drama y efectos de película','Anuncios y presentaciones premium','Belleza y emociones reales','Paisajes y aventuras','Mundos mágicos y épicos','Gastronomía en movimiento'];
+const pictures=['https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1000','https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1000','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000','https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1000','https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000'];
+let selectedImageData=null;let activeRequest=null;let pollTimer=null;
+function go(page){if(!pages.includes(page))return;document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='proyectos')renderProjects();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function choose(name){document.getElementById('selectedTemplate').value=name;document.getElementById('projectName').value='Proyecto '+name;go('estudio');}
+function updateMode(){const mode=document.getElementById('mode').value;document.getElementById('imageUploadWrap').classList.toggle('hidden',mode!=='imageVideo');document.getElementById('videoOptions').classList.toggle('hidden',mode==='image');document.getElementById('imageOptions').classList.toggle('hidden',mode!=='image');document.getElementById('generateButton').textContent=mode==='image'?'✨ Generar imagen':mode==='video'?'🎬 Generar video':'🎞️ Animar imagen';}
+document.getElementById('mode').addEventListener('change',updateMode);
+document.getElementById('photoInput').addEventListener('change',function(){const f=this.files&&this.files[0];selectedImageData=null;const p=document.getElementById('photoPreview');p.classList.add('hidden');if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)){showStatus('Formato no válido. Usa JPG, PNG o WEBP.',true);this.value='';return;}if(f.size>7*1024*1024){showStatus('La imagen supera el límite de 7 MB. Elige una más pequeña.',true);this.value='';return;}const reader=new FileReader();reader.onload=()=>{selectedImageData=reader.result;p.src=selectedImageData;p.classList.remove('hidden');};reader.onerror=()=>showStatus('No se pudo leer la imagen.',true);reader.readAsDataURL(f);});
+function showStatus(message,error=false,success=false){const el=document.getElementById('status');el.textContent=message;el.classList.remove('hidden','error','success');if(error)el.classList.add('error');if(success)el.classList.add('success');}
+function clearStudio(){if(pollTimer)clearTimeout(pollTimer);activeRequest=null;selectedImageData=null;document.getElementById('instructions').value='';document.getElementById('projectName').value='';document.getElementById('photoInput').value='';document.getElementById('photoPreview').classList.add('hidden');document.getElementById('output').innerHTML='';document.getElementById('output').classList.add('hidden');document.getElementById('status').classList.add('hidden');}
+async function api(path,body){const response=await fetch(API_BASE+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});let data;try{data=await response.json();}catch(e){throw new Error('El servidor devolvió una respuesta que no es JSON. Comprueba la dirección y el despliegue del Worker.');}if(!response.ok)throw new Error(data.error||data.message||('Error HTTP '+response.status)+(data.details?' — '+JSON.stringify(data.details):''));return data;}
+function makePrompt(){const raw=document.getElementById('instructions').value.trim();if(!raw)throw new Error('Escribe una descripción antes de generar.');const style=document.getElementById('selectedTemplate').value;const suffix={Cinemática:'Estilo cinematográfico, composición profesional, iluminación dramática y movimiento de cámara fluido.',Productos:'Fotografía publicitaria premium, producto nítido, iluminación de estudio y composición elegante.',Retratos:'Retrato detallado, expresión natural, iluminación suave y acabado profesional.',Viajes:'Paisaje inmersivo, luz natural, atmósfera espectacular y cámara fluida.', 'Fantasía 3D':'Fantasía 3D de alta calidad, detalles ricos, profundidad y luz volumétrica.','Comida':'Fotografía gastronómica apetitosa, texturas realistas, luz cálida y presentación premium.'}[style];return raw+'. '+suffix;}
+async function generate(){const btn=document.getElementById('generateButton');if(btn.disabled)return;const mode=document.getElementById('mode').value;let prompt;try{prompt=makePrompt();if(mode==='imageVideo'&&!selectedImageData)throw new Error('Sube una imagen para poder animarla.');}catch(e){showStatus(e.message,true);return;}btn.disabled=true;btn.textContent='Procesando…';document.getElementById('output').classList.add('hidden');showStatus('Conectando con el servicio de generación…');try{let data;if(mode==='image'){data=await api('/api/generate-image',{prompt,image_size:document.getElementById('imageSize').value});if(data.status_url||data.request_id){await pollForResult(data,'image');}else{const resultUrl=data.images&&data.images[0]&&data.images[0].url;if(!resultUrl)throw new Error('La respuesta no contiene una imagen.');showMedia(resultUrl,'image');saveHistory('Imagen',resultUrl,prompt);showStatus('¡Imagen generada correctamente!',false,true);}}else{const payload={prompt,duration:Number(document.getElementById('duration').value),resolution:document.getElementById('resolution').value,aspect_ratio:document.getElementById('aspectRatio').value};if(mode==='imageVideo')payload.image_data=selectedImageData;data=await api('/api/generate-video',payload);await pollForResult(data,'video');}}catch(e){showStatus(e.message||'Ocurrió un error al generar.',true);}finally{btn.disabled=false;updateMode();}}
+async function pollForResult(data,kind){const requestId=data.request_id||data.requestId;if(!requestId)throw new Error('El servicio no devolvió un identificador de solicitud.');const model=data.model|| (kind==='image'?'minimax/h3-image/text-to-image':(document.getElementById('mode').value==='imageVideo'?'minimax/h3-max/image-to-video':'minimax/h3-max/text-to-video'));activeRequest={requestId,model,kind};showStatus('Solicitud enviada. La IA está trabajando…\nID: '+requestId);for(let attempt=0;attempt<90;attempt++){await new Promise(resolve=>setTimeout(resolve,4000));if(!activeRequest)throw new Error('Proceso cancelado.');const status=await api('/api/status',{request_id:requestId,model});const state=String(status.status||'').toUpperCase();if(state==='FAILED'||state==='ERROR')throw new Error(status.error||'La generación falló en el proveedor.');if(state==='COMPLETED'||state==='SUCCESS'){const result=await api('/api/result',{request_id:requestId,model});const url=kind==='image'?(result.images&&result.images[0]&&result.images[0].url):(result.video&&result.video.url);if(!url)throw new Error('La tarea terminó, pero no se encontró la URL del archivo.');showMedia(url,kind);saveHistory(kind==='image'?'Imagen':'Video',url,document.getElementById('instructions').value.trim());showStatus(kind==='image'?'¡Imagen generada correctamente!':'¡Video generado correctamente!',false,true);activeRequest=null;return;}showStatus('Generando '+(kind==='image'?'imagen':'video')+'… Estado: '+(state||'EN COLA')+'\nNo cierres esta página.');}throw new Error('La generación está tardando más de lo esperado. Puedes volver a Mis Proyectos más tarde; consulta el estado con el ID '+requestId);}
+function showMedia(url,kind){const out=document.getElementById('output');out.classList.remove('hidden');const safe=String(url).replace(/&/g,'&amp;').replace(/"/g,'&quot;');out.innerHTML=kind==='image'?'<h3>Tu imagen</h3><img class="preview" src="'+safe+'" alt="Imagen generada"><a class="download" href="'+safe+'" target="_blank" rel="noopener">Abrir / guardar imagen</a>':'<h3>Tu video</h3><video class="preview" controls playsinline src="'+safe+'"></video><br><a class="download" href="'+safe+'" target="_blank" rel="noopener">Abrir / descargar video MP4</a>';out.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function getProjects(){try{return JSON.parse(localStorage.getItem('crealisto_projects')||'[]');}catch(e){return[];}}
+function saveHistory(type,url,prompt){const arr=getProjects();arr.unshift({id:Date.now(),type,url,prompt,date:new Date().toLocaleString()});try{localStorage.setItem('crealisto_projects',JSON.stringify(arr.slice(0,30)));}catch(e){}}
+function renderProjects(){const list=document.getElementById('projectList'),items=getProjects();if(!items.length){list.innerHTML='<p>Todavía no hay generaciones guardadas en este dispositivo.</p>';return;}list.innerHTML=items.map(p=>'<div class="project"><h3>'+escapeHTML(p.type||'Proyecto')+'</h3><p>'+escapeHTML(p.date||'')+'</p><p>'+escapeHTML(p.prompt||'')+'</p><a class="download" href="'+escapeAttr(p.url)+'" target="_blank" rel="noopener">Abrir / descargar resultado</a><br><button class="action danger" onclick="deleteProject('+Number(p.id)+')">Eliminar del historial</button></div>').join('');}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function escapeAttr(s){return escapeHTML(s);}
+function deleteProject(id){localStorage.setItem('crealisto_projects',JSON.stringify(getProjects().filter(p=>p.id!==id)));renderProjects();}
+function renderTemplateLibrary(){document.getElementById('templateList').innerHTML=names.map((n,i)=>'<article class="template"><div class="photo"><img src="'+pictures[i]+'" alt="'+n+'"></div><div class="template-info"><div class="template-title">'+n+'</div><div class="template-desc">'+descriptions[i]+'</div><button class="use" onclick="choose(\''+n.replace(/'/g,"\\'")+'\')">Usar esta plantilla →</button></div></article>').join('');}
+function saveSettings(){const s={name:document.getElementById('userName').value,format:document.getElementById('defaultFormat').value};localStorage.setItem('crealisto_settings',JSON.stringify(s));document.getElementById('settingsMessage').textContent='Configuración guardada.';}
+function loadSettings(){try{const s=JSON.parse(localStorage.getItem('crealisto_settings')||'{}');if(s.name)document.getElementById('userName').value=s.name;if(s.format)document.getElementById('defaultFormat').value=s.format;}catch(e){}}
+renderTemplateLibrary();renderProjects();loadSettings();updateMode();
+</script></body></html>
